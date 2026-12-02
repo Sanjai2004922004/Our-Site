@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFS Tech | Website & Software Development Company</title>
+<meta name="description" content="EFS Tech designs and builds business websites, online stores and custom web applications, and keeps them running after launch.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="EFS Tech | Website & Software Development">
+<meta property="og:description" content="Business websites, e-commerce, web applications, redesign and maintenance.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--ink:#101828;--mut:#475467;--acc:#2341e8;--acc2:#1a33c4;--tint:#eef1ff;--soft:#f5f6f8;--line:#dde1e8}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
+body{font-family:'Instrument Sans',sans-serif;color:var(--ink);background:#fff;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4,.brand{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;line-height:1.1}
+p{color:var(--mut);max-width:62ch}
+a{text-decoration:none;color:inherit}
+section{padding:88px 0}
+.soft{background:var(--soft)}
+.container{padding-left:20px;padding-right:20px}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:16px}
+.lead2{font-size:1.25rem;color:var(--ink);line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn-p,.btn-s{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;border:2px solid var(--acc);transition:background .2s,color .2s,border-color .2s;cursor:pointer;font-size:1rem}
+.btn-p{background:var(--acc);color:#fff}.btn-p:hover{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.btn-s{background:#fff;color:var(--ink);border-color:var(--ink)}.btn-s:hover{background:var(--ink);color:#fff}
+.btn-sm2{padding:8px 18px;font-size:.95rem}
+/* nav */
+.navbar{background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
+.navbar.sc{box-shadow:0 4px 20px rgba(16,24,40,.07)}
+.brand{font-weight:800;font-size:1.45rem;color:var(--ink);display:inline-flex;align-items:center}
+.brand::before{content:"";width:12px;height:12px;background:var(--acc);border-radius:2px;margin-right:8px}
+.brand span{font-weight:400;color:var(--acc)}
+.nav-link{color:var(--mut)!important;font-weight:500;padding:8px 14px!important}
+.nav-link:hover,.nav-link.active{color:var(--ink)!important}
+.nav-link.active{box-shadow:inset 0 -2px 0 var(--acc)}
+.navbar-toggler{border:1px solid var(--line);padding:6px 10px}
+@media(max-width:991px){.nav-link.active{box-shadow:none;color:var(--acc)!important}.navbar .btn-p{margin-top:10px;width:100%}}
+/* hero */
+#home{padding:72px 0 88px}
+#home h1{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:800;margin-bottom:22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:4px;background:#fff;margin-bottom:16px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:7px;font-weight:600;font-size:.9rem;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.stage{text-align:center}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(16,24,40,.09);max-width:100%;margin:0 auto;transition:max-width .45s ease;text-align:left}
+.frame.mb{max-width:270px}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:.72rem;color:var(--mut)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#cfd4dc;flex:none}
+.bar span{margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap}
+.site{padding:14px;font-size:.78rem}
+.hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}.hd .lg{margin-right:auto;font-family:'Bricolage Grotesque';font-weight:800}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;padding:16px;border-radius:10px;margin-bottom:12px}
+.hero h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}.hero p{font-size:.75rem;margin-bottom:10px;color:inherit}
+.cta{display:inline-block;padding:5px 12px;border-radius:6px;font-weight:600}
+.img{aspect-ratio:4/3;border-radius:8px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cols div{padding:12px 8px;border-radius:8px;font-weight:600;text-align:center}
+.wf .t{color:transparent;background:#e6e9ef;border-radius:4px}
+.wf .hero,.wf .cols div{border:1.5px dashed #b8bfcc}
+.wf .img{background:repeating-linear-gradient(45deg,#eceff4,#eceff4 6px,#e1e5eb 6px,#e1e5eb 12px)}
+.ds .hero{background:var(--tint)}.ds .hero h4{color:var(--ink)}.ds .hero p{color:var(--mut)}
+.ds .cta{background:var(--acc);color:#fff}.ds .img{background:#c7d0ff}.ds .cols div{background:var(--soft);color:var(--ink)}
+.ds .hd .lg{color:var(--acc)}.ds .hd span:not(.lg){color:var(--mut);font-weight:500}
+.mb .hero{grid-template-columns:1fr}.mb .hd span:not(.lg){display:none}.mb .cols{grid-template-columns:1fr}.mb .img{display:none}
+.cap{font-size:.9rem;margin:14px auto 0;min-height:1.6em}
+/* about */
+.hl{border-top:2px solid var(--ink);padding-top:18px;height:100%}
+.hl i{font-size:1.5rem;color:var(--acc)}.hl h3{font-size:1.2rem;margin:10px 0 6px}
+/* services */
+.svc{padding:24px 14px;border-top:1px solid var(--line);transition:background .2s}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc:hover{background:var(--soft)}
+.svc>div>i{font-size:1.5rem;color:var(--acc)}
+.svc h3{font-size:1.3rem;margin:0}
+.lm{font-weight:600;color:var(--acc);border-bottom:2px solid transparent}.lm:hover{border-color:var(--acc)}
+/* why */
+.wy{display:flex;gap:14px}.wy i{font-size:1.4rem;color:var(--acc);margin-top:2px}.wy h3{font-size:1.1rem;margin-bottom:4px}
+/* process */
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:18px;cursor:pointer;list-style:none;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.3rem}
+summary::-webkit-details-marker{display:none}
+summary b{color:var(--acc);font-size:1rem;width:34px;height:34px;border:2px solid var(--acc);border-radius:50%;display:grid;place-items:center;flex:none}
+summary::after{content:"+";margin-left:auto;font-size:1.6rem;font-weight:500;color:var(--mut)}
+details[open] summary::after{content:"\2212"}
+details[open] summary b{background:var(--acc);color:#fff}
+details p{margin:12px 0 0 52px}
+/* portfolio */
+.pj{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.pj b{font-family:'Bricolage Grotesque';font-size:1.1rem;display:block}.pj span{font-size:.88rem;color:var(--mut)}
+.pj:hover{border-color:var(--acc)}.pj.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.pvw{padding:12px;background:#fff;min-height:300px}
+.p-hd{height:26px;border-radius:5px;background:var(--c);margin-bottom:10px}.p-hd.lite{background:none;border-bottom:2px solid var(--c);border-radius:0}
+.p-hero{background:var(--c);border-radius:8px;padding:22px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}.p-hero.tall{padding:46px 16px}.p-hero.center{align-items:center;padding:40px 16px}
+.p-hero u{display:block;height:12px;width:60%;background:#fff;border-radius:3px}.p-hero u.s{height:8px;width:40%;opacity:.6}.p-hero em{display:block;width:84px;height:22px;background:#fff;border-radius:5px}
+.p-g{display:grid;gap:8px}.p3{grid-template-columns:repeat(3,1fr)}.p4{grid-template-columns:repeat(4,1fr)}
+.p-g s{display:block;height:64px;border-radius:6px;background:#eef0f4;border-top:4px solid var(--c)}
+.sq s{height:84px;border:0;background:var(--c);opacity:.85}.sq s:nth-child(even){opacity:.45}
+.p-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p-menu u{display:block;height:34px;border-radius:6px;background:#eef0f4;border-left:4px solid var(--c)}
+.demo{font-size:.85rem;color:var(--mut);margin-top:12px;text-align:center}
+@media(max-width:991px){.pj span{display:none}.pj{display:inline-block;width:auto;margin:0 6px 8px 0;padding:10px 14px}.pj b{font-size:.95rem}}
+/* contact */
+.form-control,.form-select{border:1px solid #c9cfd9;border-radius:8px;padding:11px 14px;color:var(--ink)}
+.form-control:focus,.form-select:focus{border-color:var(--acc);box-shadow:0 0 0 .2rem rgba(35,65,232,.15)}
+label{font-size:.88rem;font-weight:600;margin-bottom:4px}
+.fbox{border:1px solid var(--line);border-radius:14px;padding:34px;background:#fff}
+.note{font-size:.82rem;color:var(--mut);border-left:3px solid var(--acc);padding-left:12px;max-width:none}
+#ok{display:none}
+.ct li{display:flex;gap:12px;margin-bottom:12px;color:var(--mut)}.ct i{color:var(--acc)}
+/* footer */
+footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 28px}
+footer h4{font-size:1rem;margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px;color:var(--mut)}
+footer a:hover{color:var(--acc)}
+.soc a{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-right:8px;color:var(--ink);transition:.2s}
+.soc a:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+#up{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:10px;border:0;background:var(--ink);color:#fff;font-size:1.2rem;opacity:0;visibility:hidden;transition:.25s;z-index:99}
+#up.show{opacity:1;visibility:visible}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+@media(max-width:991px){section{padding:68px 0}#home{padding:48px 0 64px}.svc{padding:20px 6px}}
+@media(max-width:767px){section{padding:56px 0}.fbox{padding:22px}#home .btn-p,#home .btn-s,.fbox .btn-p,.fbox .btn-s{width:100%}details p{margin-left:0}summary{font-size:1.1rem;gap:12px}footer{text-align:center}footer .brand{justify-content:center}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top" id="nav" aria-label="Main navigation">
+ <div class="container">
+  <a class="brand" href="#home" aria-label="EFS Tech home">EFS<span>Tech</span></a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list fs-3"></i></button>
+  <div class="collapse navbar-collapse" id="menu">
+   <ul class="navbar-nav mx-auto">
+    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+   </ul>
+   <a href="#contact" class="btn-p btn-sm2">Let's Talk</a>
+  </div>
+ </div>
+</nav>
+
+<main>
+<section id="home" aria-labelledby="h1">
+ <div class="container">
+  <div class="row align-items-center g-5">
+   <div class="col-lg-6">
+    <h1 id="h1">We Don't Just Build Websites. We Build Your Digital Future.</h1>
+    <p class="lead2 mb-4">Your business deserves more than an ordinary website. We create modern, responsive, and powerful digital experiences that help your business grow and stand out.</p>
+    <div class="d-flex flex-wrap gap-3">
+     <a href="#contact" class="btn-p">Start Your Project</a>
+     <a href="#services" class="btn-s">Explore Our Services</a>
+    </div>
+   </div>
+   <div class="col-lg-6 stage">
+    <div class="seg" role="group" aria-label="Website stage preview">
+     <button type="button" class="on" data-m="wf" aria-pressed="true">Wireframe</button>
+     <button type="button" data-m="ds" aria-pressed="false">Design</button>
+     <button type="button" data-m="mb" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="frame wf" id="frame" aria-hidden="true">
+     <div class="bar"><i></i><i></i><i></i><span>yourbusiness.example</span></div>
+     <div class="site">
+      <div class="hd"><b class="t lg">Your Logo</b><span class="t">Home</span><span class="t">Services</span><span class="t">Contact</span></div>
+      <div class="hero"><div><h4 class="t">A clear promise to your customers</h4><p class="t">Say what you do, who it helps and how to reach you.</p><span class="cta t">Contact us</span></div><div class="img"></div></div>
+      <div class="cols"><div class="t">Service one</div><div class="t">Service two</div><div class="t">Service three</div></div>
+     </div>
+    </div>
+    <p class="cap mx-auto" id="cap" aria-live="polite">Wireframe: we agree the structure and content first.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="soft">
+ <div class="container">
+  <div class="row g-5 mb-5">
+   <div class="col-lg-6 rv"><h2>Turning Your Ideas Into Digital Experiences.</h2></div>
+   <div class="col-lg-6 rv">
+    <p class="lead2">EFS Tech is a website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.</p>
+    <p>We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly.</p>
+   </div>
+  </div>
+  <div class="row g-4">
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-palette"></i><h3>Creative Design</h3><p class="mb-0">Layouts and visuals made around your brand, so customers recognise you and trust what they see.</p></div></div>
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-code-slash"></i><h3>Smart Development</h3><p class="mb-0">Clean, well-organised code that loads quickly and is straightforward to maintain and extend.</p></div></div>
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-graph-up"></i><h3>Business Growth</h3><p class="mb-0">Sites planned to bring in enquiries and sales, not just to look good on launch day.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="mb-5 rv"><h2>What We Can Build For You.</h2><p>Six services that cover the full life of a website, from first launch to ongoing updates.</p></div>
+  <div id="svc" class="rv"></div>
+ </div>
+</section>
+
+<section id="why" class="soft">
+ <div class="container">
+  <div class="row g-5">
+   <div class="col-lg-4 rv"><h2>Not Just Developers. Your Digital Growth Partners.</h2><p>You deal with the people who build your site, from the first call to long after launch.</p></div>
+   <div class="col-lg-8 rv">
+    <div class="row g-4">
+     <div class="col-md-6"><div class="wy"><i class="bi bi-brush"></i><div><h3>Modern &amp; Creative Designs</h3><p class="mb-0">Each design is made for your brand, not picked from a catalogue of templates.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-phone"></i><div><h3>Mobile-First Development</h3><p class="mb-0">We build the phone layout first, then scale up to tablets and desktops.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-speedometer2"></i><div><h3>Performance-Focused Websites</h3><p class="mb-0">Optimised images and lean code keep your pages quick to open.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-cursor"></i><div><h3>User-Friendly Experiences</h3><p class="mb-0">Clear menus and obvious next steps help visitors find what they came for.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-wallet2"></i><div><h3>Affordable Solutions</h3><p class="mb-0">Pricing that suits startups and small businesses, agreed before work begins.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-headset"></i><div><h3>Dedicated Support</h3><p class="mb-0">Questions and changes go to the team that built your site.</p></div></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="container">
+  <div class="row g-5">
+   <div class="col-lg-4 rv"><h2>From Your Idea to Online Success.</h2><p>Five steps, each with a clear result. Open a step to see what happens in it.</p></div>
+   <div class="col-lg-8 rv">
+    <details open><summary><b>1</b>Understand Your Business</summary><p>We learn what you sell, who your customers are and what you want the website to achieve.</p></details>
+    <details><summary><b>2</b>Plan &amp; Design</summary><p>We outline the pages and layout, then design the look and feel for your approval before any code is written.</p></details>
+    <details><summary><b>3</b>Develop &amp; Build</summary><p>We turn the approved design into a responsive website with the features your business needs.</p></details>
+    <details><summary><b>4</b>Test &amp; Optimize</summary><p>We check every page on phones, tablets and desktops, fix problems and improve loading speed.</p></details>
+    <details><summary><b>5</b>Launch &amp; Grow</summary><p>We publish your website and remain available for updates, fixes and new features as your business grows.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="portfolio" class="soft">
+ <div class="container">
+  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Five sample concepts showing the kinds of sites we build. They are demo projects, not live client work.</p></div>
+  <div class="row g-4 g-lg-5 align-items-start rv">
+   <div class="col-lg-4" id="pl" role="group" aria-label="Sample projects"></div>
+   <div class="col-lg-8">
+    <div class="frame" style="--c:#0f3d6e" id="pf"><div class="bar"><i></i><i></i><i></i><span id="pu">corporate.example</span></div><div class="pvw" id="pv"></div></div>
+    <p class="demo mx-auto" id="pd"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="row g-5">
+   <div class="col-lg-5 rv">
+    <h2>Ready to Take Your Business Online?</h2>
+    <p>Let's turn your business vision into a beautiful digital experience. Tell us your idea, and let's build something amazing together.</p>
+    <ul class="list-unstyled ct mt-4">
+     <li><i class="bi bi-envelope"></i>hello@efstech.example</li>
+     <li><i class="bi bi-telephone"></i>+000 000 000 000</li>
+     <li><i class="bi bi-geo-alt"></i>Your Street, Your City, Your Country</li>
+    </ul>
+   </div>
+   <div class="col-lg-7 rv">
+    <form id="cf" class="fbox" novalidate>
+     <div class="row g-3">
+      <div class="col-md-6"><label for="n">Name *</label><input id="n" class="form-control" autocomplete="name" required minlength="2"><div class="invalid-feedback">Enter your name (at least 2 characters).</div></div>
+      <div class="col-md-6"><label for="e">Email *</label><input id="e" type="email" class="form-control" autocomplete="email" required><div class="invalid-feedback">Enter a valid email address.</div></div>
+      <div class="col-md-6"><label for="p">Phone Number *</label><input id="p" type="tel" class="form-control" autocomplete="tel" required pattern="[0-9+\s\-]{7,20}"><div class="invalid-feedback">Enter a valid phone number (7 to 20 digits).</div></div>
+      <div class="col-md-6"><label for="b">Business Name</label><input id="b" class="form-control" autocomplete="organization"></div>
+      <div class="col-12"><label for="t">Project Type *</label><select id="t" class="form-select" required><option value="">Select a project type</option><option>Business Website</option><option>E-commerce Website</option><option>Custom Web Application</option><option>Website Redesign</option><option>Website Maintenance</option><option>Other</option></select><div class="invalid-feedback">Choose a project type.</div></div>
+      <div class="col-12"><label for="m">Message *</label><textarea id="m" rows="4" class="form-control" required minlength="10"></textarea><div class="invalid-feedback">Write at least 10 characters about your project.</div></div>
+      <div class="col-12 d-flex flex-wrap gap-3">
+       <button type="submit" class="btn-p">Send Message</button>
+       <button type="button" class="btn-s" id="wa"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</button>
+      </div>
+      <div class="col-12"><div class="alert alert-success mb-3" id="ok" role="status"></div>
+       <p class="note mb-0">Your message will be sent securely to our email.</p></div>
+     </div>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="row g-4">
+   <div class="col-lg-4"><a class="brand mb-3" href="#home">EFS<span>Tech</span></a><p class="small mx-auto mx-lg-0">A website and software development company helping businesses build a professional online presence.</p>
+    <div class="soc">
+     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+     <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+     <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+    </div></div>
+   <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+   <div class="col-6 col-lg-3"><h4>Services</h4><ul><li><a href="#services">Business Websites</a></li><li><a href="#services">E-commerce</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">Redesign</a></li><li><a href="#services">Maintenance</a></li></ul></div>
+   <div class="col-lg-3"><h4>Contact</h4><ul class="small"><li>hello@efstech.example</li><li>+000 000 000 000</li><li>Your Street, Your City, Your Country</li></ul></div>
+  </div>
+  <hr class="mt-5" style="border-color:var(--line)">
+  <p class="text-center small mb-0 mx-auto">&copy; 2026 EFS Tech. All Rights Reserved.</p>
+ </div>
+</footer>
+<button id="up" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Replace with your WhatsApp number: country code + number, digits only.
+const WHATSAPP_NUMBER = "000000000000";
+const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+
+// Services
+const SV = [
+ ["bi-layout-text-window","Business Website Development","A professional site that explains what you do, shows your work and makes it easy for customers to contact you.","Business Website"],
+ ["bi-cart3","E-commerce Development","Online stores with product pages, a cart and checkout, set up so you can manage products and orders yourself.","E-commerce Website"],
+ ["bi-window-stack","Custom Web Applications","Booking systems, customer portals, dashboards and internal tools built around the way your business works.","Custom Web Application"],
+ ["bi-phone","Responsive Website Design","Layouts designed for phones first, then tablets and desktops, so every page reads well on any screen.","Business Website"],
+ ["bi-arrow-repeat","Website Redesign","A new look and clearer structure for a site that is slow, outdated or hard to use, keeping the content that still works.","Website Redesign"],
+ ["bi-wrench","Website Maintenance","Updates, security fixes and content changes so your site stays current after launch.","Website Maintenance"]
+];
+$('#svc').innerHTML = SV.map(v => `<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi ${v[0]}"></i><h3>${v[1]}</h3></div><div class="col-md-5"><p class="mb-0">${v[2]}</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="${v[3]}">Learn more</a></div></div>`).join('');
+$$('[data-t]').forEach(a => a.addEventListener('click', () => { $('#t').value = a.dataset.t; }));
+
+// Hero stage toggle
+const CAP = {wf:"Wireframe: we agree the structure and content first.", ds:"Design: your brand, colours and wording applied.", mb:"Mobile: every page is checked on small screens."};
+$$('.seg button').forEach(b => b.addEventListener('click', () => {
+ $$('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+ const m = b.dataset.m;
+ $('#frame').className = 'frame ' + (m === 'wf' ? 'wf' : m === 'ds' ? 'ds' : 'ds mb');
+ $('#cap').textContent = CAP[m];
+}));
+
+// Portfolio
+const PJ = [
+ ["Corporate Website","Services, team and enquiry pages for a professional-services firm.","#0f3d6e","corporate.example",'<div class="p-hd"></div><div class="p-hero"><u></u><u class="s"></u></div><div class="p-g p3"><s></s><s></s><s></s></div>'],
+ ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","#9a3412","restaurant.example",'<div class="p-hd"></div><div class="p-hero tall"><u></u><u class="s"></u></div><div class="p-menu"><u></u><u></u><u></u><u></u></div>'],
+ ["E-commerce Website","Product listing, cart and checkout for a small online shop.","#0f766e","shop.example",'<div class="p-hd"></div><div class="p-g p4"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>'],
+ ["Personal Portfolio","A project gallery and contact page for a freelancer or creative.","#1f2937","portfolio.example",'<div class="p-hd lite"></div><div class="p-g p3 sq"><s></s><s></s><s></s><s></s><s></s><s></s></div>'],
+ ["Business Landing Page","One focused page built to collect enquiries for a single offer.","#2341e8","landing.example",'<div class="p-hero center"><u></u><u class="s"></u><em></em></div><div class="p-g p3"><s></s><s></s><s></s></div>']
+];
+$('#pl').innerHTML = PJ.map((p, i) => `<button type="button" class="pj${i ? '' : ' on'}" data-i="${i}" aria-pressed="${i === 0}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
+function showPj(i) {
+ const p = PJ[i];
+ $$('.pj').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
+ $('#pf').style.setProperty('--c', p[2]); $('#pu').textContent = p[3]; $('#pv').innerHTML = p[4];
+ $('#pd').textContent = p[0] + ": demo project, not live client work.";
+}
+$$('.pj').forEach(b => b.addEventListener('click', () => showPj(+b.dataset.i)));
+showPj(0);
+
+// Nav, back to top
+const navEl = $('#nav'), upBtn = $('#up'), navLinks = $$('.nav-link'), navSecs = navLinks.map(l => $(l.getAttribute('href')));
+function onScroll() {
+ const y = window.scrollY;
+ navEl.classList.toggle('sc', y > 10); upBtn.classList.toggle('show', y > 600);
+ let cur = 0; navSecs.forEach((s, i) => { if (s.offsetTop - 120 <= y) cur = i; });
+ navLinks.forEach((l, i) => l.classList.toggle('active', i === cur));
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+upBtn.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+$$('#menu a').forEach(a => a.addEventListener('click', () => { const m = $('#menu'); if (m.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(m).hide(); }));
+
+// Reveal
+const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), {threshold: .1});
+$$('.rv').forEach(el => revObs.observe(el));
+
+// Form
+const frm = $('#cf'), okBox = $('#ok');
+frm.addEventListener('submit', async e => {
+ e.preventDefault(); okBox.style.display = 'none';
+ let valid = true;
+ frm.querySelectorAll('input,select,textarea').forEach(el => { const bad = !el.checkValidity(); el.classList.toggle('is-invalid', bad); if (bad) valid = false; });
+ if (!valid) { frm.querySelector('.is-invalid').focus(); return; }
+ const submitButton = frm.querySelector('[type="submit"]');
+ submitButton.disabled = true;
+ submitButton.textContent = 'Sending...';
+ try {
+  const response = await fetch('/api/contact', {
+   method: 'POST',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({
+    name: $('#n').value.trim(),
+    email: $('#e').value.trim(),
+    phone: $('#p').value.trim(),
+    business: $('#b').value.trim(),
+    projectType: $('#t').value,
+    message: $('#m').value.trim()
+   })
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+  okBox.className = 'alert alert-success mb-3';
+  okBox.textContent = 'Thanks, ' + $('#n').value.trim() + '. Your message has been sent.';
+  okBox.style.display = 'block';
+  frm.reset();
+ } catch (error) {
+  okBox.className = 'alert alert-danger mb-3';
+  okBox.textContent = error.message || 'Unable to send your message. Please try again later.';
+  okBox.style.display = 'block';
+ } finally {
+  submitButton.disabled = false;
+  submitButton.textContent = 'Send Message';
+ }
+});
+frm.addEventListener('input', e => { if (e.target.classList.contains('is-invalid') && e.target.checkValidity()) e.target.classList.remove('is-invalid'); });
+$('#wa').addEventListener('click', () => {
+ const g = id => encodeURIComponent($('#' + id).value.trim());
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20EFS%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project.%0AName%3A%20${g('n')}%0ABusiness%3A%20${g('b')}%0AProject%3A%20${g('t')}%0A${g('m')}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
