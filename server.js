@@ -1,7 +1,10 @@
 require('dotenv').config();
 
 const express = require('express');
-const nodemailer = require('nodemailer');
+// const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 const path = require('path');
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
@@ -21,16 +24,16 @@ if (missingSettings.length) {
 }
 
 const port = Number(process.env.PORT) || 3000;
-const smtpPort = Number(process.env.SMTP_PORT) || 587;
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: smtpPort,
-  secure: process.env.SMTP_SECURE === 'true',
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS
-  }
-});
+// const smtpPort = Number(process.env.SMTP_PORT) || 587;
+// const transporter = nodemailer.createTransport({
+//   host: process.env.SMTP_HOST,
+//   port: smtpPort,
+//   secure: process.env.SMTP_SECURE === 'true',
+//   auth: {
+//     user: process.env.SMTP_USER,
+//     pass: process.env.SMTP_PASS
+//   }
+// });
 
 const app = express();
 app.use(express.json({limit: '10kb'}));
@@ -59,7 +62,8 @@ app.post('/api/contact', async (req, res) => {
     const safeProjectType = escapeHtml(projectType.trim());
     const safeMessage = escapeHtml(message.trim());
 
-    await transporter.sendMail({
+    // await transporter.sendMail({
+    await resend.emails.send({
       from: {
         name: 'EFS Tech',
         address: process.env.MAIL_FROM || process.env.SMTP_USER
