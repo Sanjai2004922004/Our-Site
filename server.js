@@ -64,10 +64,7 @@ app.post('/api/contact', async (req, res) => {
 
     // await transporter.sendMail({
     await resend.emails.send({
-      from: {
-        name: 'EFS Tech',
-        address: process.env.MAIL_FROM || process.env.SMTP_USER
-      },
+     from: `EFS Tech <${process.env.MAIL_FROM}>`,
       to: process.env.MAIL_TO,
       replyTo: email,
       subject: `New website enquiry: ${projectType.trim()}`,
