@@ -96,6 +96,7 @@ details p{margin:12px 0 0 52px}
 .pj b{font-family:'Bricolage Grotesque';font-size:1.1rem;display:block}.pj span{font-size:.88rem;color:var(--mut)}
 .pj:hover{border-color:var(--acc)}.pj.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
 .pvw{padding:12px;background:#fff;min-height:300px}
+.portfolio-live{display:block;width:100%;height:520px;border:0;border-radius:6px;background:#fff}
 .p-hd{height:26px;border-radius:5px;background:var(--c);margin-bottom:10px}.p-hd.lite{background:none;border-bottom:2px solid var(--c);border-radius:0}
 .p-hero{background:var(--c);border-radius:8px;padding:22px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}.p-hero.tall{padding:46px 16px}.p-hero.center{align-items:center;padding:40px 16px}
 .p-hero u{display:block;height:12px;width:60%;background:#fff;border-radius:3px}.p-hero u.s{height:8px;width:40%;opacity:.6}.p-hero em{display:block;width:84px;height:22px;background:#fff;border-radius:5px}
@@ -238,7 +239,7 @@ footer a:hover{color:var(--acc)}
 
 <section id="portfolio" class="soft">
  <div class="container">
-  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Five sample concepts showing the kinds of sites we build. They are demo projects, not live client work.</p></div>
+  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Explore a live restaurant website demo alongside sample concepts of the sites we build.</p></div>
   <div class="row g-4 g-lg-5 align-items-start rv">
    <div class="col-lg-4" id="pl" role="group" aria-label="Sample projects"></div>
    <div class="col-lg-8">
@@ -296,7 +297,7 @@ footer a:hover{color:var(--acc)}
     </div></div>
    <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
    <div class="col-6 col-lg-3"><h4>Services</h4><ul><li><a href="#services">Business Websites</a></li><li><a href="#services">E-commerce</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">Redesign</a></li><li><a href="#services">Maintenance</a></li></ul></div>
-   <div class="col-lg-3"><h4>Contact</h4><ul class="small"><li>sanjithsanjai2@gmail.com</li><li>+91 7708624317</li><li>Your Street, Your City, Your Country</li></ul></div>
+   <div class="col-lg-3"><h4>Contact</h4><ul class="small"><li>sanjithsanjai2@gmail.com</li><li>+91 7708624317</li><li>Kanyakumari Dist, Tamil Nadu, India</li></ul></div>
   </div>
   <hr class="mt-5" style="border-color:var(--line)">
   <p class="text-center small mb-0 mx-auto">&copy; 2026 EFS Tech. All Rights Reserved.</p>
@@ -334,7 +335,7 @@ $$('.seg button').forEach(b => b.addEventListener('click', () => {
 // Portfolio
 const PJ = [
  ["Corporate Website","Services, team and enquiry pages for a professional-services firm.","#0f3d6e","corporate.example",'<div class="p-hd"></div><div class="p-hero"><u></u><u class="s"></u></div><div class="p-g p3"><s></s><s></s><s></s></div>'],
- ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","#9a3412","restaurant.example",'<div class="p-hd"></div><div class="p-hero tall"><u></u><u class="s"></u></div><div class="p-menu"><u></u><u></u><u></u><u></u></div>'],
+ ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","#9a3412","restaurant.example",'<div class="p-hd"></div><div class="p-hero tall"><u></u><u class="s"></u></div><div class="p-menu"><u></u><u></u><u></u><u></u></div>',"https://sanjai2004922004.github.io/Restaurant/"],
  ["E-commerce Website","Product listing, cart and checkout for a small online shop.","#0f766e","shop.example",'<div class="p-hd"></div><div class="p-g p4"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>'],
  ["Personal Portfolio","A project gallery and contact page for a freelancer or creative.","#1f2937","portfolio.example",'<div class="p-hd lite"></div><div class="p-g p3 sq"><s></s><s></s><s></s><s></s><s></s><s></s></div>'],
  ["Business Landing Page","One focused page built to collect enquiries for a single offer.","#2341e8","landing.example",'<div class="p-hero center"><u></u><u class="s"></u><em></em></div><div class="p-g p3"><s></s><s></s><s></s></div>']
@@ -343,8 +344,26 @@ $('#pl').innerHTML = PJ.map((p, i) => `<button type="button" class="pj${i ? '' :
 function showPj(i) {
  const p = PJ[i];
  $$('.pj').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
- $('#pf').style.setProperty('--c', p[2]); $('#pu').textContent = p[3]; $('#pv').innerHTML = p[4];
- $('#pd').textContent = p[0] + ": demo project, not live client work.";
+ $('#pf').style.setProperty('--c', p[2]); $('#pu').textContent = p[3];
+ if (p[5]) {
+  const preview = document.createElement('iframe');
+  preview.className = 'portfolio-live';
+  preview.src = p[5];
+  preview.title = p[0] + ' live demo';
+  preview.loading = 'lazy';
+  preview.referrerPolicy = 'no-referrer';
+  $('#pv').replaceChildren(preview);
+
+  const liveLink = document.createElement('a');
+  liveLink.href = p[5];
+  liveLink.target = '_blank';
+  liveLink.rel = 'noopener noreferrer';
+  liveLink.textContent = 'Open live site in a new tab';
+  $('#pd').replaceChildren(document.createTextNode('Live demo: '), liveLink);
+ } else {
+  $('#pv').innerHTML = p[4];
+  $('#pd').textContent = p[0] + ': sample concept, not live client work.';
+ }
 }
 $$('.pj').forEach(b => b.addEventListener('click', () => showPj(+b.dataset.i)));
 showPj(0);
