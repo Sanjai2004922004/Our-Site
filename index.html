@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EFS Tech | Website & Software Development Company</title>
-<meta name="description" content="EFS Tech designs and builds business websites, online stores and custom web applications, and keeps them running after launch.">
+<title>EFS Tech | Website & Software Development for Ethiopian Businesses</title>
+<meta name="description" content="India-based EFS Tech designs and builds business websites, online stores and web applications for businesses in Ethiopia and beyond, and keeps them running after launch.">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
 <meta property="og:title" content="EFS Tech | Website & Software Development">
-<meta property="og:description" content="Business websites, e-commerce, web applications, redesign and maintenance.">
+<meta property="og:description" content="Business websites, e-commerce, web applications, redesign and maintenance for Ethiopian businesses.">
+<!-- TODO: once you have your domain, uncomment and fill these in (og:image must be an absolute URL, 1200x630 px):
+<link rel="canonical" href="https://www.yourdomain.com/">
+<meta property="og:url" content="https://www.yourdomain.com/">
+<meta property="og:image" content="https://www.yourdomain.com/og-image.png">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232341e8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +60,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:16px}
 .frame.mb{max-width:270px}
 .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:.72rem;color:var(--mut)}
 .bar i{width:9px;height:9px;border-radius:50%;background:#cfd4dc;flex:none}
-.bar span{margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap}
+.bar span{margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .site{padding:14px;font-size:.78rem}
 .hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}.hd .lg{margin-right:auto;font-family:'Bricolage Grotesque';font-weight:800}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;padding:16px;border-radius:10px;margin-bottom:12px}
@@ -79,6 +86,13 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:16px}
 .svc>div>i{font-size:1.5rem;color:var(--acc)}
 .svc h3{font-size:1.3rem;margin:0}
 .lm{font-weight:600;color:var(--acc);border-bottom:2px solid transparent}.lm:hover{border-color:var(--acc)}
+/* ethiopia */
+.eth{background:var(--ink);color:#fff}
+.eth h2,.eth h3{color:#fff}.eth p{color:#c5cbd6}
+.eth .kick{display:inline-block;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#9fb0ff;margin-bottom:12px}
+.eth .ei{border-top:1px solid #344054;padding-top:16px;height:100%}
+.eth .ei i{font-size:1.4rem;color:#9fb0ff}.eth .ei h3{font-size:1.1rem;margin:8px 0 4px}
+.eth .btn-s{background:transparent;color:#fff;border-color:#fff}.eth .btn-s:hover{background:#fff;color:var(--ink)}
 /* why */
 .wy{display:flex;gap:14px}.wy i{font-size:1.4rem;color:var(--acc);margin-top:2px}.wy h3{font-size:1.1rem;margin-bottom:4px}
 /* process */
@@ -97,14 +111,8 @@ details p{margin:12px 0 0 52px}
 .pj:hover{border-color:var(--acc)}.pj.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
 .pvw{padding:12px;background:#fff;min-height:300px}
 .portfolio-live{display:block;width:100%;height:520px;border:0;border-radius:6px;background:#fff}
-.p-hd{height:26px;border-radius:5px;background:var(--c);margin-bottom:10px}.p-hd.lite{background:none;border-bottom:2px solid var(--c);border-radius:0}
-.p-hero{background:var(--c);border-radius:8px;padding:22px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}.p-hero.tall{padding:46px 16px}.p-hero.center{align-items:center;padding:40px 16px}
-.p-hero u{display:block;height:12px;width:60%;background:#fff;border-radius:3px}.p-hero u.s{height:8px;width:40%;opacity:.6}.p-hero em{display:block;width:84px;height:22px;background:#fff;border-radius:5px}
-.p-g{display:grid;gap:8px}.p3{grid-template-columns:repeat(3,1fr)}.p4{grid-template-columns:repeat(4,1fr)}
-.p-g s{display:block;height:64px;border-radius:6px;background:#eef0f4;border-top:4px solid var(--c)}
-.sq s{height:84px;border:0;background:var(--c);opacity:.85}.sq s:nth-child(even){opacity:.45}
-.p-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p-menu u{display:block;height:34px;border-radius:6px;background:#eef0f4;border-left:4px solid var(--c)}
 .demo{font-size:.85rem;color:var(--mut);margin-top:12px;text-align:center}
+.demo a{color:var(--acc);font-weight:600}
 @media(max-width:991px){.pj span{display:none}.pj{display:inline-block;width:auto;margin:0 6px 8px 0;padding:10px 14px}.pj b{font-size:.95rem}}
 /* contact */
 .form-control,.form-select{border:1px solid #c9cfd9;border-radius:8px;padding:11px 14px;color:var(--ink)}
@@ -139,6 +147,7 @@ footer a:hover{color:var(--acc)}
     <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
     <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="#ethiopia">Ethiopia</a></li>
     <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
     <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
@@ -154,7 +163,7 @@ footer a:hover{color:var(--acc)}
   <div class="row align-items-center g-5">
    <div class="col-lg-6">
     <h1 id="h1">We Don't Just Build Websites. We Build Your Digital Future.</h1>
-    <p class="lead2 mb-4">Your business deserves more than an ordinary website. We create modern, responsive, and powerful digital experiences that help your business grow and stand out.</p>
+    <p class="lead2 mb-4">An India-based development team building modern, responsive websites, online stores and web applications for businesses in Ethiopia and beyond.</p>
     <div class="d-flex flex-wrap gap-3">
      <a href="#contact" class="btn-p">Start Your Project</a>
      <a href="#services" class="btn-s">Explore Our Services</a>
@@ -167,14 +176,14 @@ footer a:hover{color:var(--acc)}
      <button type="button" data-m="mb" aria-pressed="false">Mobile</button>
     </div>
     <div class="frame wf" id="frame" aria-hidden="true">
-     <div class="bar"><i></i><i></i><i></i><span>yourbusiness.example</span></div>
+     <div class="bar"><i></i><i></i><i></i><span>addiscoffee.example</span></div>
      <div class="site">
-      <div class="hd"><b class="t lg">Your Logo</b><span class="t">Home</span><span class="t">Services</span><span class="t">Contact</span></div>
-      <div class="hero"><div><h4 class="t">A clear promise to your customers</h4><p class="t">Say what you do, who it helps and how to reach you.</p><span class="cta t">Contact us</span></div><div class="img"></div></div>
-      <div class="cols"><div class="t">Service one</div><div class="t">Service two</div><div class="t">Service three</div></div>
+      <div class="hd"><b class="t lg">Addis Coffee Roasters</b><span class="t">Home</span><span class="t">Shop</span><span class="t">Contact</span></div>
+      <div class="hero"><div><h4 class="t">Fresh Ethiopian coffee, delivered</h4><p class="t">Order single-origin beans from Sidama and Yirgacheffe.</p><span class="cta t">Order now</span></div><div class="img"></div></div>
+      <div class="cols"><div class="t">Whole beans</div><div class="t">Ground coffee</div><div class="t">Gift boxes</div></div>
      </div>
     </div>
-    <p class="cap mx-auto" id="cap" aria-live="polite">Wireframe: we agree the structure and content first.</p>
+    <p class="cap mx-auto" id="cap" aria-live="polite">Wireframe: we agree the structure and content first. (Sample business shown.)</p>
    </div>
   </div>
  </div>
@@ -185,8 +194,8 @@ footer a:hover{color:var(--acc)}
   <div class="row g-5 mb-5">
    <div class="col-lg-6 rv"><h2>Turning Your Ideas Into Digital Experiences.</h2></div>
    <div class="col-lg-6 rv">
-    <p class="lead2">EFS Tech is a website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.</p>
-    <p>We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly.</p>
+    <p class="lead2">EFS Tech is an India-based website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.</p>
+    <p>We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly, including clients across Ethiopia.</p>
    </div>
   </div>
   <div class="row g-4">
@@ -201,6 +210,33 @@ footer a:hover{color:var(--acc)}
  <div class="container">
   <div class="mb-5 rv"><h2>What We Can Build For You.</h2><p>Six services that cover the full life of a website, from first launch to ongoing updates.</p></div>
   <div id="svc" class="rv"></div>
+ </div>
+</section>
+
+<section id="ethiopia" class="eth">
+ <div class="container">
+  <div class="row g-5">
+   <div class="col-lg-5 rv">
+    <span class="kick">For Ethiopian businesses</span>
+    <h2>Websites Built for Ethiopian Businesses.</h2>
+    <p>We are an India-based agency working with clients in Ethiopia. We work remotely, over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.</p>
+    <p>Typical clients: cafés and restaurants, clinics, schools, import/export and trading companies, and local shops moving online.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4">
+     <a href="#contact" class="btn-p" data-t="Business Website">Get a Quote</a>
+     <a href="#portfolio" class="btn-s">See Sample Work</a>
+    </div>
+   </div>
+   <div class="col-lg-7 rv">
+    <div class="row g-4">
+     <div class="col-md-6"><div class="ei"><i class="bi bi-translate"></i><h3>Amharic &amp; English</h3><p class="mb-0">Bilingual pages with proper Ethiopic font support, so your site reads well in both languages.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-cash-coin"></i><h3>Pricing in ETB or USD</h3><p class="mb-0">A written quote in the currency you prefer, agreed before work begins.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-credit-card"></i><h3>Local payments</h3><p class="mb-0">For online stores, we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-wifi"></i><h3>Built for mobile data</h3><p class="mb-0">Lightweight, mobile-first pages that open quickly on slower connections.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-chat-dots"></i><h3>Talk on Telegram</h3><p class="mb-0">Message us on the apps you already use for business, and get replies from the people building your site.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-clock"></i><h3>Overlapping hours</h3><p class="mb-0">Monday to Saturday, 9:00 to 18:00 India time (6:30 to 15:30 East Africa Time).</p></div></div>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -239,11 +275,11 @@ footer a:hover{color:var(--acc)}
 
 <section id="portfolio" class="soft">
  <div class="container">
-  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Explore a live restaurant website demo alongside sample concepts of the sites we build.</p></div>
+  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Live demo websites showing the kinds of sites we build. Click a project to explore it.</p></div>
   <div class="row g-4 g-lg-5 align-items-start rv">
-   <div class="col-lg-4" id="pl" role="group" aria-label="Sample projects"></div>
+   <div class="col-lg-4" id="pl" role="group" aria-label="Demo projects"></div>
    <div class="col-lg-8">
-    <div class="frame" style="--c:#0f3d6e" id="pf"><div class="bar"><i></i><i></i><i></i><span id="pu">corporate.example</span></div><div class="pvw" id="pv"></div></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span id="pu"></span></div><div class="pvw" id="pv"></div></div>
     <p class="demo mx-auto" id="pd"></p>
    </div>
   </div>
@@ -259,7 +295,8 @@ footer a:hover{color:var(--acc)}
     <ul class="list-unstyled ct mt-4">
      <li><i class="bi bi-envelope"></i>sanjithsanjai2@gmail.com</li>
      <li><i class="bi bi-telephone"></i>+91 7708624317</li>
-     <li><i class="bi bi-geo-alt"></i>Kanyakumari Dist, Tamil Nadu, India</li>
+     <li><i class="bi bi-geo-alt"></i>Kanyakumari Dist, Tamil Nadu, India (serving clients in Ethiopia)</li>
+     <li><i class="bi bi-clock"></i>Mon to Sat, 9:00 to 18:00 IST (6:30 to 15:30 EAT)</li>
     </ul>
    </div>
    <div class="col-lg-7 rv">
@@ -274,6 +311,7 @@ footer a:hover{color:var(--acc)}
       <div class="col-12 d-flex flex-wrap gap-3">
        <button type="submit" class="btn-p">Send Message</button>
        <button type="button" class="btn-s" id="wa"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</button>
+       <a class="btn-s" id="tg" target="_blank" rel="noopener" hidden><i class="bi bi-telegram"></i> Chat on Telegram</a>
       </div>
       <div class="col-12"><div class="alert alert-success mb-3" id="ok" role="status"></div>
        <p class="note mb-0">Your message will be sent securely to our email.</p></div>
@@ -288,14 +326,14 @@ footer a:hover{color:var(--acc)}
 <footer>
  <div class="container">
   <div class="row g-4">
-   <div class="col-lg-4"><a class="brand mb-3" href="#home">EFS<span>Tech</span></a><p class="small mx-auto mx-lg-0">A website and software development company helping businesses build a professional online presence.</p>
+   <div class="col-lg-4"><a class="brand mb-3" href="#home">EFS<span>Tech</span></a><p class="small mx-auto mx-lg-0">An India-based website and software development company helping businesses in Ethiopia and beyond build a professional online presence.</p>
     <div class="soc">
      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
      <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
      <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
     </div></div>
-   <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+   <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#ethiopia">Ethiopia</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
    <div class="col-6 col-lg-3"><h4>Services</h4><ul><li><a href="#services">Business Websites</a></li><li><a href="#services">E-commerce</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">Redesign</a></li><li><a href="#services">Maintenance</a></li></ul></div>
    <div class="col-lg-3"><h4>Contact</h4><ul class="small"><li>sanjithsanjai2@gmail.com</li><li>+91 7708624317</li><li>Kanyakumari Dist, Tamil Nadu, India</li></ul></div>
   </div>
@@ -307,9 +345,13 @@ footer a:hover{color:var(--acc)}
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// Replace with your WhatsApp number: country code + number, digits only.
-const WHATSAPP_NUMBER = "7708624317";
+// WhatsApp: country code + number, digits only (91 = India).
+const WHATSAPP_NUMBER = "917708624317";
+// Telegram: your username without the @. Leave empty to hide the Telegram button.
+const TELEGRAM_USERNAME = "";
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+
+if (TELEGRAM_USERNAME) { const tg = $('#tg'); tg.href = 'https://t.me/' + encodeURIComponent(TELEGRAM_USERNAME); tg.hidden = false; }
 
 // Services
 const SV = [
@@ -324,7 +366,7 @@ $('#svc').innerHTML = SV.map(v => `<div class="svc row g-2 align-items-center"><
 $$('[data-t]').forEach(a => a.addEventListener('click', () => { $('#t').value = a.dataset.t; }));
 
 // Hero stage toggle
-const CAP = {wf:"Wireframe: we agree the structure and content first.", ds:"Design: your brand, colours and wording applied.", mb:"Mobile: every page is checked on small screens."};
+const CAP = {wf:"Wireframe: we agree the structure and content first. (Sample business shown.)", ds:"Design: your brand, colours and wording applied.", mb:"Mobile: every page is checked on small screens."};
 $$('.seg button').forEach(b => b.addEventListener('click', () => {
  $$('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
  const m = b.dataset.m;
@@ -332,38 +374,30 @@ $$('.seg button').forEach(b => b.addEventListener('click', () => {
  $('#cap').textContent = CAP[m];
 }));
 
-// Portfolio
+// Portfolio: [title, description, live URL]
 const PJ = [
- ["Corporate Website","Services, team and enquiry pages for a professional-services firm.","#0f3d6e","corporate.example",'<div class="p-hd"></div><div class="p-hero"><u></u><u class="s"></u></div><div class="p-g p3"><s></s><s></s><s></s></div>',"https://sanjai2004922004.github.io/Corporate-Site-Demo/"],
- ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","#9a3412","restaurant.example",'<div class="p-hd"></div><div class="p-hero tall"><u></u><u class="s"></u></div><div class="p-menu"><u></u><u></u><u></u><u></u></div>',"https://sanjai2004922004.github.io/Restaurant/"],
- ["E-commerce Website","Product listing, cart and checkout for a small online shop.","#0f766e","shop.example",'<div class="p-hd"></div><div class="p-g p4"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>',"https://sanjai2004922004.github.io/E--Commerse-demo-site/"],
- ["Personal Portfolio","A project gallery and contact page for a freelancer or creative.","#1f2937","portfolio.example",'<div class="p-hd lite"></div><div class="p-g p3 sq"><s></s><s></s><s></s><s></s><s></s><s></s></div>',"https://sanjai2004922004.github.io/Portfolio-Sample-Demo/"],
- ["Business Landing Page","One focused page built to collect enquiries for a single offer.","#2341e8","landing.example",'<div class="p-hero center"><u></u><u class="s"></u><em></em></div><div class="p-g p3"><s></s><s></s><s></s></div>',"https://sanjai2004922004.github.io/Business-landing-page-demo/"]
+ ["Corporate Website","Services, team and enquiry pages for a professional-services firm.","https://sanjai2004922004.github.io/Corporate-Site-Demo/"],
+ ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","https://sanjai2004922004.github.io/Restaurant/"],
+ ["E-commerce Website","Product listing, cart and checkout for a small online shop.","https://sanjai2004922004.github.io/E--Commerse-demo-site/"],
+ ["Personal Portfolio","A project gallery and contact page for a freelancer or creative.","https://sanjai2004922004.github.io/Portfolio-Sample-Demo/"],
+ ["Business Landing Page","One focused page built to collect enquiries for a single offer.","https://sanjai2004922004.github.io/Business-landing-page-demo/"]
 ];
 $('#pl').innerHTML = PJ.map((p, i) => `<button type="button" class="pj${i ? '' : ' on'}" data-i="${i}" aria-pressed="${i === 0}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('');
 function showPj(i) {
  const p = PJ[i];
  $$('.pj').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
- $('#pf').style.setProperty('--c', p[2]); $('#pu').textContent = p[3];
- if (p[5]) {
-  const preview = document.createElement('iframe');
-  preview.className = 'portfolio-live';
-  preview.src = p[5];
-  preview.title = p[0] + ' live demo';
-  preview.loading = 'lazy';
-  preview.referrerPolicy = 'no-referrer';
-  $('#pv').replaceChildren(preview);
-
-  const liveLink = document.createElement('a');
-  liveLink.href = p[5];
-  liveLink.target = '_blank';
-  liveLink.rel = 'noopener noreferrer';
-  liveLink.textContent = 'Open live site in a new tab';
-  $('#pd').replaceChildren(document.createTextNode('Live demo: '), liveLink);
- } else {
-  $('#pv').innerHTML = p[4];
-  $('#pd').textContent = p[0] + ': sample concept, not live client work.';
- }
+ $('#pu').textContent = p[2].replace(/^https?:\/\//, '');
+ const preview = document.createElement('iframe');
+ preview.className = 'portfolio-live';
+ preview.src = p[2];
+ preview.title = p[0] + ' live demo';
+ preview.loading = 'lazy';
+ preview.referrerPolicy = 'no-referrer';
+ $('#pv').replaceChildren(preview);
+ const liveLink = document.createElement('a');
+ liveLink.href = p[2]; liveLink.target = '_blank'; liveLink.rel = 'noopener noreferrer';
+ liveLink.textContent = 'Open live site in a new tab';
+ $('#pd').replaceChildren(document.createTextNode(p[0] + ' demo. '), liveLink);
 }
 $$('.pj').forEach(b => b.addEventListener('click', () => showPj(+b.dataset.i)));
 showPj(0);
@@ -384,7 +418,7 @@ $$('#menu a').forEach(a => a.addEventListener('click', () => { const m = $('#men
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), {threshold: .1});
 $$('.rv').forEach(el => revObs.observe(el));
 
-// Form
+// Form (requires a backend answering POST /api/contact)
 const frm = $('#cf'), okBox = $('#ok');
 frm.addEventListener('submit', async e => {
  e.preventDefault(); okBox.style.display = 'none';
@@ -407,8 +441,9 @@ frm.addEventListener('submit', async e => {
     message: $('#m').value.trim()
    })
   });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+  let result = {};
+  try { result = await response.json(); } catch (_) {}
+  if (!response.ok) throw new Error(result.error || 'Unable to send your message. Please use WhatsApp or email instead.');
   okBox.className = 'alert alert-success mb-3';
   okBox.textContent = 'Thanks, ' + $('#n').value.trim() + '. Your message has been sent.';
   okBox.style.display = 'block';
