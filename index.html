@@ -27,7 +27,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
@@ -251,24 +251,63 @@ footer a:hover{color:var(--acc)}
  .fbox{padding:24px}
 }
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+.nav-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.language-picker{position:relative}
+.language-trigger{display:inline-flex;align-items:center;gap:9px;min-width:132px;min-height:42px;padding:7px 11px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);font:500 .84rem 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.language-trigger:hover,.language-trigger[aria-expanded="true"]{border-color:var(--acc);background:#fff}
+.language-trigger:disabled{opacity:.65;cursor:wait}
+.language-trigger .bi-chevron-down{margin-left:auto;color:var(--mut);font-size:.72rem;transition:transform .18s ease}
+.language-trigger[aria-expanded="true"] .bi-chevron-down{transform:rotate(180deg)}
+.language-flag{display:inline-grid;place-items:center;width:30px;height:22px;flex:none}
+.language-flag svg{display:block;width:28px;height:19px;border-radius:2px;box-shadow:0 0 0 1px rgba(23,37,31,.14);overflow:hidden}
+.language-menu{position:absolute;z-index:1100;top:calc(100% + 7px);right:0;width:190px;padding:6px;border:1px solid var(--line);background:#fffdfa;box-shadow:0 14px 34px rgba(23,37,31,.14)}
+.language-menu[hidden]{display:none}
+.language-option{display:grid;grid-template-columns:36px 1fr 18px;align-items:center;gap:9px;width:100%;min-height:46px;padding:8px 9px;border:0;background:transparent;color:var(--ink);font:500 .9rem 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.language-option:hover{background:var(--soft)}
+.language-option:focus-visible{background:var(--soft);outline:2px solid var(--acc);outline-offset:-2px}
+.language-option[aria-selected="true"]{background:var(--tint);color:var(--ink)}
+.language-option .bi-check2{color:var(--acc);opacity:0}
+.language-option[aria-selected="true"] .bi-check2{opacity:1}
+html[lang="am"] body{font-family:'Noto Sans Ethiopic','DM Sans',sans-serif}
+html[lang="am"] h1,html[lang="am"] h2,html[lang="am"] h3,html[lang="am"] h4{font-family:'Noto Serif Ethiopic','DM Serif Display',serif;letter-spacing:0;line-height:1.45}
+html[lang="am"] #home h1{max-width:12ch;line-height:1.28;letter-spacing:0;font-size:clamp(2.5rem,5.7vw,5rem)}
+html[lang="am"] .hl h3,html[lang="am"] .wy h3,html[lang="am"] .ei h3,html[lang="am"] .svc h3,html[lang="am"] summary,html[lang="am"] .pj b,html[lang="am"] .language-trigger,html[lang="am"] .language-option{font-family:'Noto Sans Ethiopic','DM Sans',sans-serif;letter-spacing:0}
+@media(max-width:991px){.navbar .container{flex-wrap:wrap}.nav-tools{margin-left:auto}.navbar .navbar-collapse{flex-basis:100%}.language-trigger{min-height:40px}}
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg sticky-top" id="nav" aria-label="Main navigation">
+<nav class="navbar navbar-expand-lg sticky-top" id="nav" aria-label="Main navigation" data-i18n-aria="nav.mainLabel">
  <div class="container">
-  <a class="brand" href="#home" aria-label="EFS Tech home">EFS<span>Tech</span></a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list fs-3"></i></button>
+  <a class="brand" href="#home" aria-label="EFS Tech home" data-i18n-aria="brand.home">EFS<span>Tech</span></a>
+   <div class="nav-tools">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation" data-i18n-aria="nav.toggle"><i class="bi bi-list fs-3"></i></button>
+    <div class="language-picker" id="language-picker">
+     <span class="visually-hidden" id="language-label" data-i18n="language.label">Language</span>
+     <button class="language-trigger" id="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="language-label language-current-name">
+      <span class="language-flag" id="language-current-flag" aria-hidden="true">
+       <svg viewBox="0 0 60 40" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="10"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="16"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>
+      </span>
+      <span id="language-current-name" lang="en">English</span>
+      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+     </button>
+     <div class="language-menu" id="language-menu" role="listbox" aria-labelledby="language-label" hidden>
+      <div class="language-option" role="option" tabindex="-1" data-language="en" lang="en" aria-selected="true"><span class="language-flag" aria-hidden="true"><svg viewBox="0 0 60 40" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="10"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="16"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg></span><span class="language-option-name">English</span><i class="bi bi-check2" aria-hidden="true"></i></div>
+      <div class="language-option" role="option" tabindex="-1" data-language="am" lang="am" aria-selected="false"><span class="language-flag" aria-hidden="true"><svg viewBox="0 0 60 40" focusable="false"><rect width="60" height="13.34" fill="#078930"/><rect y="13.33" width="60" height="13.34" fill="#fcdc04"/><rect y="26.66" width="60" height="13.34" fill="#da121a"/><circle cx="30" cy="20" r="9" fill="#0f47af"/><path d="m30 13.7 1.8 4.5 4.8.2-3.7 3.1 1.3 4.6-4.2-2.6-4.2 2.6 1.3-4.6-3.7-3.1 4.8-.2z" fill="#fcdc04"/></svg></span><span class="language-option-name">አማርኛ</span><i class="bi bi-check2" aria-hidden="true"></i></div>
+     </div>
+    </div>
+    <span id="language-status" class="visually-hidden" role="status" aria-live="polite"></span>
+   </div>
   <div class="collapse navbar-collapse" id="menu">
    <ul class="navbar-nav mx-auto">
-    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-    <li class="nav-item"><a class="nav-link" href="#ethiopia">Ethiopia</a></li>
-    <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
-    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav.home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="#services" data-i18n="nav.services">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="#ethiopia" data-i18n="nav.ethiopia">Ethiopia</a></li>
+    <li class="nav-item"><a class="nav-link" href="#process" data-i18n="nav.process">Process</a></li>
+    <li class="nav-item"><a class="nav-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
    </ul>
-   <a href="#contact" class="btn-p btn-sm2">Let's Talk</a>
+   <a href="#contact" class="btn-p btn-sm2" data-i18n="nav.cta">Let's Talk</a>
   </div>
  </div>
 </nav>
@@ -278,22 +317,22 @@ footer a:hover{color:var(--acc)}
  <div class="container">
   <div class="row align-items-center g-5">
    <div class="col-lg-6">
-    <span class="eyebrow">Independent digital partner · Ethiopia &amp; beyond</span>
-    <h1 id="h1">A clearer way to grow online.</h1>
-    <p class="lead2 mb-4">Thoughtful websites and software for ambitious businesses—designed around your customers, built for the way you work.</p>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Independent digital partner · Ethiopia &amp; beyond</span>
+    <h1 id="h1" data-i18n="hero.heading">A clearer way to grow online.</h1>
+    <p class="lead2 mb-4" data-i18n="hero.description">Thoughtful websites and software for ambitious businesses—designed around your customers, built for the way you work.</p>
     <div class="d-flex flex-wrap gap-3">
-     <a href="#contact" class="btn-p">Start Your Project</a>
-     <a href="#services" class="btn-s">Explore our capabilities <i class="bi bi-arrow-down-right"></i></a>
+     <a href="#contact" class="btn-p" data-i18n="hero.primaryCta">Start Your Project</a>
+     <a href="#services" class="btn-s"><span data-i18n="hero.secondaryCta">Explore our capabilities</span> <i class="bi bi-arrow-down-right"></i></a>
     </div>
-    <div class="hero-foot"><span>Strategy, design &amp; development</span><span>India · Working across Ethiopia</span></div>
+    <div class="hero-foot"><span data-i18n="hero.footLeft">Strategy, design &amp; development</span><span data-i18n="hero.footRight">India · Working across Ethiopia</span></div>
    </div>
    <div class="col-lg-6 hero-art-column">
-    <div class="hero-art" role="img" aria-label="Abstract three-dimensional study of connected forms">
+    <div class="hero-art" role="img" aria-label="Abstract three-dimensional study of connected forms" data-i18n-aria="hero.artAlt">
      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
      <span class="hero-index">EFS / 01</span>
-     <div class="hero-art-meta"><strong>Digital, with intention.</strong><span>Design · Build · Grow</span></div>
+     <div class="hero-art-meta"><strong data-i18n="hero.artTitle">Digital, with intention.</strong><span data-i18n="hero.artCaption">Design · Build · Grow</span></div>
     </div>
-    <span class="hero-caption">A considered digital presence</span>
+    <span class="hero-caption" data-i18n="hero.sideCaption">A considered digital presence</span>
    </div>
   </div>
  </div>
@@ -302,30 +341,30 @@ footer a:hover{color:var(--acc)}
 <section id="about" class="soft">
  <div class="container">
   <div class="row g-5 mb-5">
-   <div class="col-lg-6 rv"><h2>Turning Your Ideas Into Digital Experiences.</h2></div>
+   <div class="col-lg-6 rv"><h2 data-i18n="about.heading">Turning Your Ideas Into Digital Experiences.</h2></div>
    <div class="col-lg-6 rv">
-    <p class="lead2">EFS Tech is an India-based website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.</p>
-    <p>We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly, including clients across Ethiopia.</p>
+    <p class="lead2" data-i18n="about.intro">EFS Tech is an India-based website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.</p>
+    <p data-i18n="about.audience">We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly, including clients across Ethiopia.</p>
    </div>
   </div>
   <div class="row g-4">
-   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-palette"></i><h3>Creative Design</h3><p class="mb-0">Layouts and visuals made around your brand, so customers recognise you and trust what they see.</p></div></div>
-   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-code-slash"></i><h3>Smart Development</h3><p class="mb-0">Clean, well-organised code that loads quickly and is straightforward to maintain and extend.</p></div></div>
-   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-graph-up"></i><h3>Business Growth</h3><p class="mb-0">Sites planned to bring in enquiries and sales, not just to look good on launch day.</p></div></div>
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-palette"></i><h3 data-i18n="about.designTitle">Creative Design</h3><p class="mb-0" data-i18n="about.designText">Layouts and visuals made around your brand, so customers recognise you and trust what they see.</p></div></div>
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-code-slash"></i><h3 data-i18n="about.developmentTitle">Smart Development</h3><p class="mb-0" data-i18n="about.developmentText">Clean, well-organised code that loads quickly and is straightforward to maintain and extend.</p></div></div>
+   <div class="col-md-4 rv"><div class="hl"><i class="bi bi-graph-up"></i><h3 data-i18n="about.growthTitle">Business Growth</h3><p class="mb-0" data-i18n="about.growthText">Sites planned to bring in enquiries and sales, not just to look good on launch day.</p></div></div>
   </div>
  </div>
 </section>
 
 <section id="services">
  <div class="container">
-  <div class="mb-5 rv"><h2>What We Can Build For You.</h2><p>Six services that cover the full life of a website, from first launch to ongoing updates.</p></div>
+  <div class="mb-5 rv"><h2 data-i18n="services.heading">What We Can Build For You.</h2><p data-i18n="services.intro">Six services that cover the full life of a website, from first launch to ongoing updates.</p></div>
   <div class="rv">
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-layout-text-window"></i><h3>Business Website Development</h3></div><div class="col-md-5"><p class="mb-0">A professional site that explains what you do, shows your work and makes it easy for customers to contact you.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Business Website">Learn more<span class="visually-hidden"> about Business Website Development</span></a></div></div>
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-cart3"></i><h3>E-commerce Development</h3></div><div class="col-md-5"><p class="mb-0">Online stores with product pages, a cart and checkout, set up so you can manage products and orders yourself.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="E-commerce Website">Learn more<span class="visually-hidden"> about E-commerce Development</span></a></div></div>
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-window-stack"></i><h3>Custom Web Applications</h3></div><div class="col-md-5"><p class="mb-0">Booking systems, customer portals, dashboards and internal tools built around the way your business works.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Custom Web Application">Learn more<span class="visually-hidden"> about Custom Web Applications</span></a></div></div>
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-phone"></i><h3>Responsive Website Design</h3></div><div class="col-md-5"><p class="mb-0">Layouts designed for phones first, then tablets and desktops, so every page reads well on any screen.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Business Website">Learn more<span class="visually-hidden"> about Responsive Website Design</span></a></div></div>
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-arrow-repeat"></i><h3>Website Redesign</h3></div><div class="col-md-5"><p class="mb-0">A new look and clearer structure for a site that is slow, outdated or hard to use, keeping the content that still works.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Website Redesign">Learn more<span class="visually-hidden"> about Website Redesign</span></a></div></div>
-<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-wrench"></i><h3>Website Maintenance</h3></div><div class="col-md-5"><p class="mb-0">Updates, security fixes and content changes so your site stays current after launch.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Website Maintenance">Learn more<span class="visually-hidden"> about Website Maintenance</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-layout-text-window"></i><h3 data-i18n="services.websiteTitle">Business Website Development</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.websiteText">A professional site that explains what you do, shows your work and makes it easy for customers to contact you.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Business Website"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.websiteSr"> about Business Website Development</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-cart3"></i><h3 data-i18n="services.ecommerceTitle">E-commerce Development</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.ecommerceText">Online stores with product pages, a cart and checkout, set up so you can manage products and orders yourself.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="E-commerce Website"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.ecommerceSr"> about E-commerce Development</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-window-stack"></i><h3 data-i18n="services.appsTitle">Custom Web Applications</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.appsText">Booking systems, customer portals, dashboards and internal tools built around the way your business works.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Custom Web Application"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.appsSr"> about Custom Web Applications</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-phone"></i><h3 data-i18n="services.responsiveTitle">Responsive Website Design</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.responsiveText">Layouts designed for phones first, then tablets and desktops, so every page reads well on any screen.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Business Website"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.responsiveSr"> about Responsive Website Design</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-arrow-repeat"></i><h3 data-i18n="services.redesignTitle">Website Redesign</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.redesignText">A new look and clearer structure for a site that is slow, outdated or hard to use, keeping the content that still works.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Website Redesign"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.redesignSr"> about Website Redesign</span></a></div></div>
+<div class="svc row g-2 align-items-center"><div class="col-md-5 d-flex align-items-center gap-3"><i class="bi bi-wrench"></i><h3 data-i18n="services.maintenanceTitle">Website Maintenance</h3></div><div class="col-md-5"><p class="mb-0" data-i18n="services.maintenanceText">Updates, security fixes and content changes so your site stays current after launch.</p></div><div class="col-md-2 text-md-end"><a class="lm" href="#contact" data-t="Website Maintenance"><span data-i18n="services.learnMore">Learn more</span><span class="visually-hidden" data-i18n="services.maintenanceSr"> about Website Maintenance</span></a></div></div>
 </div>
  </div>
 </section>
@@ -334,23 +373,23 @@ footer a:hover{color:var(--acc)}
  <div class="container">
   <div class="row g-5">
    <div class="col-lg-5 rv">
-    <span class="kick">Web development in Ethiopia</span>
-    <h2>Websites Built for Ethiopian Businesses.</h2>
-    <p>We are an India-based agency working with clients in Ethiopia. We work remotely, over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.</p>
-    <p>Typical clients: cafés and restaurants, clinics, schools, import/export and trading companies, and local shops moving online.</p>
+    <span class="kick" data-i18n="ethiopia.kicker">Web development in Ethiopia</span>
+    <h2 data-i18n="ethiopia.heading">Websites Built for Ethiopian Businesses.</h2>
+    <p data-i18n="ethiopia.intro">We are an India-based agency working with clients in Ethiopia. We work remotely, over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.</p>
+    <p data-i18n="ethiopia.audience">Typical clients: cafés and restaurants, clinics, schools, import/export and trading companies, and local shops moving online.</p>
     <div class="d-flex flex-wrap gap-3 mt-4">
-     <a href="#contact" class="btn-p" data-t="Business Website">Get a Quote</a>
-     <a href="#portfolio" class="btn-s">See Sample Work</a>
+     <a href="#contact" class="btn-p" data-t="Business Website" data-i18n="ethiopia.quote">Get a Quote</a>
+     <a href="#portfolio" class="btn-s" data-i18n="ethiopia.work">See Sample Work</a>
     </div>
    </div>
    <div class="col-lg-7 rv">
     <div class="row g-4">
-     <div class="col-md-6"><div class="ei"><i class="bi bi-translate"></i><h3>Amharic &amp; English</h3><p class="mb-0">Bilingual pages with proper Ethiopic font support, so your site reads well in both languages.</p></div></div>
-     <div class="col-md-6"><div class="ei"><i class="bi bi-cash-coin"></i><h3>Pricing in ETB or USD</h3><p class="mb-0">A written quote in the currency you prefer, agreed before work begins.</p></div></div>
-     <div class="col-md-6"><div class="ei"><i class="bi bi-credit-card"></i><h3>Local payments</h3><p class="mb-0">For online stores, we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs.</p></div></div>
-     <div class="col-md-6"><div class="ei"><i class="bi bi-wifi"></i><h3>Built for mobile data</h3><p class="mb-0">Lightweight, mobile-first pages that open quickly on slower connections.</p></div></div>
-     <div class="col-md-6"><div class="ei"><i class="bi bi-chat-dots"></i><h3>Talk on Telegram</h3><p class="mb-0">Message us on the apps you already use for business, and get replies from the people building your site.</p></div></div>
-     <div class="col-md-6"><div class="ei"><i class="bi bi-clock"></i><h3>Overlapping hours</h3><p class="mb-0">Monday to Saturday, 9:00 to 18:00 India time (6:30 to 15:30 East Africa Time).</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-translate"></i><h3 data-i18n="ethiopia.languagesTitle">Amharic &amp; English</h3><p class="mb-0" data-i18n="ethiopia.languagesText">Bilingual pages with proper Ethiopic font support, so your site reads well in both languages.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-cash-coin"></i><h3 data-i18n="ethiopia.pricingTitle">Pricing in ETB or USD</h3><p class="mb-0" data-i18n="ethiopia.pricingText">A written quote in the currency you prefer, agreed before work begins.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-credit-card"></i><h3 data-i18n="ethiopia.paymentsTitle">Local payments</h3><p class="mb-0" data-i18n="ethiopia.paymentsText">For online stores, we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-wifi"></i><h3 data-i18n="ethiopia.mobileTitle">Built for mobile data</h3><p class="mb-0" data-i18n="ethiopia.mobileText">Lightweight, mobile-first pages that open quickly on slower connections.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-chat-dots"></i><h3 data-i18n="ethiopia.telegramTitle">Talk on Telegram</h3><p class="mb-0" data-i18n="ethiopia.telegramText">Message us on the apps you already use for business, and get replies from the people building your site.</p></div></div>
+     <div class="col-md-6"><div class="ei"><i class="bi bi-clock"></i><h3 data-i18n="ethiopia.hoursTitle">Overlapping hours</h3><p class="mb-0" data-i18n="ethiopia.hoursText">Monday to Saturday, 9:00 to 18:00 India time (6:30 to 15:30 East Africa Time).</p></div></div>
     </div>
    </div>
   </div>
@@ -360,15 +399,15 @@ footer a:hover{color:var(--acc)}
 <section id="why" class="soft">
  <div class="container">
   <div class="row g-5">
-   <div class="col-lg-4 rv"><h2>Not Just Developers. Your Digital Growth Partners.</h2><p>You deal with the people who build your site, from the first call to long after launch.</p></div>
+   <div class="col-lg-4 rv"><h2 data-i18n="why.heading">Not Just Developers. Your Digital Growth Partners.</h2><p data-i18n="why.intro">You deal with the people who build your site, from the first call to long after launch.</p></div>
    <div class="col-lg-8 rv">
     <div class="row g-4">
-     <div class="col-md-6"><div class="wy"><i class="bi bi-brush"></i><div><h3>Modern &amp; Creative Designs</h3><p class="mb-0">Each design is made for your brand, not picked from a catalogue of templates.</p></div></div></div>
-     <div class="col-md-6"><div class="wy"><i class="bi bi-phone"></i><div><h3>Mobile-First Development</h3><p class="mb-0">We build the phone layout first, then scale up to tablets and desktops.</p></div></div></div>
-     <div class="col-md-6"><div class="wy"><i class="bi bi-speedometer2"></i><div><h3>Performance-Focused Websites</h3><p class="mb-0">Optimised images and lean code keep your pages quick to open.</p></div></div></div>
-     <div class="col-md-6"><div class="wy"><i class="bi bi-cursor"></i><div><h3>User-Friendly Experiences</h3><p class="mb-0">Clear menus and obvious next steps help visitors find what they came for.</p></div></div></div>
-     <div class="col-md-6"><div class="wy"><i class="bi bi-wallet2"></i><div><h3>Affordable Solutions</h3><p class="mb-0">Pricing that suits startups and small businesses, agreed before work begins.</p></div></div></div>
-     <div class="col-md-6"><div class="wy"><i class="bi bi-headset"></i><div><h3>Dedicated Support</h3><p class="mb-0">Questions and changes go to the team that built your site.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-brush"></i><div><h3 data-i18n="why.designTitle">Modern &amp; Creative Designs</h3><p class="mb-0" data-i18n="why.designText">Each design is made for your brand, not picked from a catalogue of templates.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-phone"></i><div><h3 data-i18n="why.mobileTitle">Mobile-First Development</h3><p class="mb-0" data-i18n="why.mobileText">We build the phone layout first, then scale up to tablets and desktops.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-speedometer2"></i><div><h3 data-i18n="why.performanceTitle">Performance-Focused Websites</h3><p class="mb-0" data-i18n="why.performanceText">Optimised images and lean code keep your pages quick to open.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-cursor"></i><div><h3 data-i18n="why.experienceTitle">User-Friendly Experiences</h3><p class="mb-0" data-i18n="why.experienceText">Clear menus and obvious next steps help visitors find what they came for.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-wallet2"></i><div><h3 data-i18n="why.affordableTitle">Affordable Solutions</h3><p class="mb-0" data-i18n="why.affordableText">Pricing that suits startups and small businesses, agreed before work begins.</p></div></div></div>
+     <div class="col-md-6"><div class="wy"><i class="bi bi-headset"></i><div><h3 data-i18n="why.supportTitle">Dedicated Support</h3><p class="mb-0" data-i18n="why.supportText">Questions and changes go to the team that built your site.</p></div></div></div>
     </div>
    </div>
   </div>
@@ -378,13 +417,13 @@ footer a:hover{color:var(--acc)}
 <section id="process">
  <div class="container">
   <div class="row g-5">
-   <div class="col-lg-4 rv"><h2>From Your Idea to Online Success.</h2><p>Five steps, each with a clear result. Open a step to see what happens in it.</p></div>
+   <div class="col-lg-4 rv"><h2 data-i18n="process.heading">From Your Idea to Online Success.</h2><p data-i18n="process.intro">Five steps, each with a clear result. Open a step to see what happens in it.</p></div>
    <div class="col-lg-8 rv">
-    <details open><summary><b>1</b>Understand Your Business</summary><p>We learn what you sell, who your customers are and what you want the website to achieve.</p></details>
-    <details><summary><b>2</b>Plan &amp; Design</summary><p>We outline the pages and layout, then design the look and feel for your approval before any code is written.</p></details>
-    <details><summary><b>3</b>Develop &amp; Build</summary><p>We turn the approved design into a responsive website with the features your business needs.</p></details>
-    <details><summary><b>4</b>Test &amp; Optimize</summary><p>We check every page on phones, tablets and desktops, fix problems and improve loading speed.</p></details>
-    <details><summary><b>5</b>Launch &amp; Grow</summary><p>We publish your website and remain available for updates, fixes and new features as your business grows.</p></details>
+    <details open><summary><b>1</b><span data-i18n="process.step1Title">Understand Your Business</span></summary><p data-i18n="process.step1Text">We learn what you sell, who your customers are and what you want the website to achieve.</p></details>
+    <details><summary><b>2</b><span data-i18n="process.step2Title">Plan &amp; Design</span></summary><p data-i18n="process.step2Text">We outline the pages and layout, then design the look and feel for your approval before any code is written.</p></details>
+    <details><summary><b>3</b><span data-i18n="process.step3Title">Develop &amp; Build</span></summary><p data-i18n="process.step3Text">We turn the approved design into a responsive website with the features your business needs.</p></details>
+    <details><summary><b>4</b><span data-i18n="process.step4Title">Test &amp; Optimize</span></summary><p data-i18n="process.step4Text">We check every page on phones, tablets and desktops, fix problems and improve loading speed.</p></details>
+    <details><summary><b>5</b><span data-i18n="process.step5Title">Launch &amp; Grow</span></summary><p data-i18n="process.step5Text">We publish your website and remain available for updates, fixes and new features as your business grows.</p></details>
    </div>
   </div>
  </div>
@@ -392,13 +431,13 @@ footer a:hover{color:var(--acc)}
 
 <section id="portfolio" class="soft">
  <div class="container">
-  <div class="mb-5 rv"><h2>Creative Work. Powerful Results.</h2><p>Live demo websites showing the kinds of sites we build. Click a project to explore it.</p></div>
+  <div class="mb-5 rv"><h2 data-i18n="portfolio.heading">Creative Work. Powerful Results.</h2><p data-i18n="portfolio.intro">Live demo websites showing the kinds of sites we build. Click a project to explore it.</p></div>
   <div class="row g-4 g-lg-5 align-items-start rv">
-   <div class="col-lg-4" id="pl" role="group" aria-label="Demo projects"><button type="button" class="pj on" data-i="0" aria-pressed="true"><b>Corporate Website</b><span>Services, team and enquiry pages for a professional-services firm.</span></button><button type="button" class="pj" data-i="1" aria-pressed="false"><b>Restaurant Website</b><span>Menu, opening hours and a table enquiry for a local restaurant.</span></button><button type="button" class="pj" data-i="2" aria-pressed="false"><b>E-commerce Website</b><span>Product listing, cart and checkout for a small online shop.</span></button><button type="button" class="pj" data-i="3" aria-pressed="false"><b>Personal Portfolio</b><span>A project gallery and contact page for a freelancer or creative.</span></button><button type="button" class="pj" data-i="4" aria-pressed="false"><b>Business Landing Page</b><span>One focused page built to collect enquiries for a single offer.</span></button></div>
+   <div class="col-lg-4" id="pl" role="group" aria-label="Demo projects" data-i18n-aria="portfolio.projectsLabel"><button type="button" class="pj on" data-i="0" aria-pressed="true"><b data-i18n="portfolio.projects.corporate.title">Corporate Website</b><span data-i18n="portfolio.projects.corporate.description">Services, team and enquiry pages for a professional-services firm.</span></button><button type="button" class="pj" data-i="1" aria-pressed="false"><b data-i18n="portfolio.projects.restaurant.title">Restaurant Website</b><span data-i18n="portfolio.projects.restaurant.description">Menu, opening hours and a table enquiry for a local restaurant.</span></button><button type="button" class="pj" data-i="2" aria-pressed="false"><b data-i18n="portfolio.projects.ecommerce.title">E-commerce Website</b><span data-i18n="portfolio.projects.ecommerce.description">Product listing, cart and checkout for a small online shop.</span></button><button type="button" class="pj" data-i="3" aria-pressed="false"><b data-i18n="portfolio.projects.portfolio.title">Personal Portfolio</b><span data-i18n="portfolio.projects.portfolio.description">A project gallery and contact page for a freelancer or creative.</span></button><button type="button" class="pj" data-i="4" aria-pressed="false"><b data-i18n="portfolio.projects.landing.title">Business Landing Page</b><span data-i18n="portfolio.projects.landing.description">One focused page built to collect enquiries for a single offer.</span></button></div>
    <div class="col-lg-8">
     <div class="frame"><div class="bar"><i></i><i></i><i></i><span id="pu"></span></div><div class="pvw" id="pv"></div></div>
     <p class="demo mx-auto" id="pd"></p>
-    <p class="demo mx-auto">All live demos: <a href="https://sanjai2004922004.github.io/Corporate-Site-Demo/" target="_blank" rel="noopener">Corporate Website</a> &middot; <a href="https://sanjai2004922004.github.io/Restaurant/" target="_blank" rel="noopener">Restaurant Website</a> &middot; <a href="https://sanjai2004922004.github.io/E--Commerse-demo-site/" target="_blank" rel="noopener">E-commerce Website</a> &middot; <a href="https://sanjai2004922004.github.io/Portfolio-Sample-Demo/" target="_blank" rel="noopener">Personal Portfolio</a> &middot; <a href="https://sanjai2004922004.github.io/Business-landing-page-demo/" target="_blank" rel="noopener">Business Landing Page</a></p>
+    <p class="demo mx-auto"><span data-i18n="portfolio.allDemos">All live demos:</span> <a href="https://sanjai2004922004.github.io/Corporate-Site-Demo/" target="_blank" rel="noopener" data-i18n="portfolio.projects.corporate.title">Corporate Website</a> &middot; <a href="https://sanjai2004922004.github.io/Restaurant/" target="_blank" rel="noopener" data-i18n="portfolio.projects.restaurant.title">Restaurant Website</a> &middot; <a href="https://sanjai2004922004.github.io/E--Commerse-demo-site/" target="_blank" rel="noopener" data-i18n="portfolio.projects.ecommerce.title">E-commerce Website</a> &middot; <a href="https://sanjai2004922004.github.io/Portfolio-Sample-Demo/" target="_blank" rel="noopener" data-i18n="portfolio.projects.portfolio.title">Personal Portfolio</a> &middot; <a href="https://sanjai2004922004.github.io/Business-landing-page-demo/" target="_blank" rel="noopener" data-i18n="portfolio.projects.landing.title">Business Landing Page</a></p>
    </div>
   </div>
  </div>
@@ -407,14 +446,14 @@ footer a:hover{color:var(--acc)}
 <section id="faq" class="soft">
  <div class="container">
   <div class="row g-5">
-   <div class="col-lg-4 rv"><h2>Frequently Asked Questions.</h2><p>Quick answers for businesses in Ethiopia and elsewhere. Not here? Ask us on WhatsApp or by email.</p></div>
+   <div class="col-lg-4 rv"><h2 data-i18n="faq.heading">Frequently Asked Questions.</h2><p data-i18n="faq.intro">Quick answers for businesses in Ethiopia and elsewhere. Not here? Ask us on WhatsApp or by email.</p></div>
    <div class="col-lg-8 rv faq">
-<details open><summary>Do you work with businesses in Ethiopia?</summary><p>Yes. EFS Tech is an India-based team that works remotely with clients in Ethiopia over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.</p></details>
-<details><summary>Can you build a website in Amharic and English?</summary><p>Yes. We build bilingual pages with proper Ethiopic font support, so your site reads well in both Amharic and English.</p></details>
-<details><summary>How much does a website cost?</summary><p>The price depends on the number of pages, the features and the content. We give you a written quote before any work begins, in Ethiopian birr (ETB) or US dollars.</p></details>
-<details><summary>Can you build an online store for Ethiopian customers?</summary><p>Yes. We build online stores with product pages, a cart and checkout, and we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs and what the provider supports.</p></details>
-<details><summary>How long does it take to build a website?</summary><p>It depends on the scope. We agree a timeline with you in the quote, after we understand your business, pages and features.</p></details>
-<details><summary>Do you support the website after launch?</summary><p>Yes. We offer maintenance for updates, security fixes and content changes, handled by the same team that built your site.</p></details>
+<details open><summary data-i18n="faq.q1">Do you work with businesses in Ethiopia?</summary><p data-i18n="faq.a1">Yes. EFS Tech is an India-based team that works remotely with clients in Ethiopia over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.</p></details>
+<details><summary data-i18n="faq.q2">Can you build a website in Amharic and English?</summary><p data-i18n="faq.a2">Yes. We build bilingual pages with proper Ethiopic font support, so your site reads well in both Amharic and English.</p></details>
+<details><summary data-i18n="faq.q3">How much does a website cost?</summary><p data-i18n="faq.a3">The price depends on the number of pages, the features and the content. We give you a written quote before any work begins, in Ethiopian birr (ETB) or US dollars.</p></details>
+<details><summary data-i18n="faq.q4">Can you build an online store for Ethiopian customers?</summary><p data-i18n="faq.a4">Yes. We build online stores with product pages, a cart and checkout, and we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs and what the provider supports.</p></details>
+<details><summary data-i18n="faq.q5">How long does it take to build a website?</summary><p data-i18n="faq.a5">It depends on the scope. We agree a timeline with you in the quote, after we understand your business, pages and features.</p></details>
+<details><summary data-i18n="faq.q6">Do you support the website after launch?</summary><p data-i18n="faq.a6">Yes. We offer maintenance for updates, security fixes and content changes, handled by the same team that built your site.</p></details>
    </div>
   </div>
  </div>
@@ -424,31 +463,31 @@ footer a:hover{color:var(--acc)}
  <div class="container">
   <div class="row g-5">
    <div class="col-lg-5 rv">
-    <h2>Ready to Take Your Business Online?</h2>
-    <p>Let's turn your business vision into a beautiful digital experience. Tell us your idea, and let's build something amazing together.</p>
+    <h2 data-i18n="contact.heading">Ready to Take Your Business Online?</h2>
+    <p data-i18n="contact.intro">Let's turn your business vision into a beautiful digital experience. Tell us your idea, and let's build something amazing together.</p>
     <ul class="list-unstyled ct mt-4">
      <li><i class="bi bi-envelope"></i><a href="mailto:sanjithsanjai2@gmail.com">sanjithsanjai2@gmail.com</a></li>
      <li><i class="bi bi-telephone"></i><a href="tel:+917708624317">+91 7708624317</a></li>
-     <li><i class="bi bi-geo-alt"></i>Kanyakumari Dist, Tamil Nadu, India (serving clients in Ethiopia)</li>
-     <li><i class="bi bi-clock"></i>Mon to Sat, 9:00 to 18:00 IST (6:30 to 15:30 EAT)</li>
+     <li><i class="bi bi-geo-alt"></i><span data-i18n="contact.location">Kanyakumari Dist, Tamil Nadu, India (serving clients in Ethiopia)</span></li>
+     <li><i class="bi bi-clock"></i><span data-i18n="contact.hours">Mon to Sat, 9:00 to 18:00 IST (6:30 to 15:30 EAT)</span></li>
     </ul>
    </div>
    <div class="col-lg-7 rv">
     <form id="cf" class="fbox" novalidate>
      <div class="row g-3">
-      <div class="col-md-6"><label for="n">Name *</label><input id="n" class="form-control" autocomplete="name" required minlength="2"><div class="invalid-feedback">Enter your name (at least 2 characters).</div></div>
-      <div class="col-md-6"><label for="e">Email *</label><input id="e" type="email" class="form-control" autocomplete="email" required><div class="invalid-feedback">Enter a valid email address.</div></div>
-      <div class="col-md-6"><label for="p">Phone Number *</label><input id="p" type="tel" class="form-control" autocomplete="tel" required pattern="[0-9+\s\-]{7,20}"><div class="invalid-feedback">Enter a valid phone number (7 to 20 digits).</div></div>
-      <div class="col-md-6"><label for="b">Business Name</label><input id="b" class="form-control" autocomplete="organization"></div>
-      <div class="col-12"><label for="t">Project Type *</label><select id="t" class="form-select" required><option value="">Select a project type</option><option>Business Website</option><option>E-commerce Website</option><option>Custom Web Application</option><option>Website Redesign</option><option>Website Maintenance</option><option>Other</option></select><div class="invalid-feedback">Choose a project type.</div></div>
-      <div class="col-12"><label for="m">Message *</label><textarea id="m" rows="4" class="form-control" required minlength="10"></textarea><div class="invalid-feedback">Write at least 10 characters about your project.</div></div>
+      <div class="col-md-6"><label for="n" data-i18n="form.name">Name *</label><input id="n" class="form-control" autocomplete="name" required minlength="2"><div class="invalid-feedback" data-i18n="form.nameInvalid">Enter your name (at least 2 characters).</div></div>
+      <div class="col-md-6"><label for="e" data-i18n="form.email">Email *</label><input id="e" type="email" class="form-control" autocomplete="email" required><div class="invalid-feedback" data-i18n="form.emailInvalid">Enter a valid email address.</div></div>
+      <div class="col-md-6"><label for="p" data-i18n="form.phone">Phone Number *</label><input id="p" type="tel" class="form-control" autocomplete="tel" required pattern="[0-9+\s\-]{7,20}"><div class="invalid-feedback" data-i18n="form.phoneInvalid">Enter a valid phone number (7 to 20 digits).</div></div>
+      <div class="col-md-6"><label for="b" data-i18n="form.business">Business Name</label><input id="b" class="form-control" autocomplete="organization"></div>
+      <div class="col-12"><label for="t" data-i18n="form.projectType">Project Type *</label><select id="t" class="form-select" required><option value="" data-i18n="form.projectPlaceholder">Select a project type</option><option value="Business Website" data-i18n="form.projectWebsite">Business Website</option><option value="E-commerce Website" data-i18n="form.projectEcommerce">E-commerce Website</option><option value="Custom Web Application" data-i18n="form.projectApp">Custom Web Application</option><option value="Website Redesign" data-i18n="form.projectRedesign">Website Redesign</option><option value="Website Maintenance" data-i18n="form.projectMaintenance">Website Maintenance</option><option value="Other" data-i18n="form.projectOther">Other</option></select><div class="invalid-feedback" data-i18n="form.projectInvalid">Choose a project type.</div></div>
+      <div class="col-12"><label for="m" data-i18n="form.message">Message *</label><textarea id="m" rows="4" class="form-control" required minlength="10"></textarea><div class="invalid-feedback" data-i18n="form.messageInvalid">Write at least 10 characters about your project.</div></div>
       <div class="col-12 d-flex flex-wrap gap-3">
-       <button type="submit" class="btn-p">Send Message</button>
-       <button type="button" class="btn-s" id="wa"><i class="bi bi-whatsapp"></i> Chat on WhatsApp</button>
-       <a class="btn-s" id="tg" target="_blank" rel="noopener" hidden><i class="bi bi-telegram"></i> Chat on Telegram</a>
+       <button type="submit" class="btn-p" data-i18n="form.send">Send Message</button>
+       <button type="button" class="btn-s" id="wa"><i class="bi bi-whatsapp"></i><span data-i18n="form.whatsapp">Chat on WhatsApp</span></button>
+       <a class="btn-s" id="tg" target="_blank" rel="noopener" hidden><i class="bi bi-telegram"></i><span data-i18n="form.telegram">Chat on Telegram</span></a>
       </div>
       <div class="col-12"><div class="alert alert-success mb-3" id="ok" role="status"></div>
-       <p class="note mb-0">Your message will be sent securely to our email.</p></div>
+       <p class="note mb-0" data-i18n="form.note">Your message will be sent securely to our email.</p></div>
      </div>
     </form>
    </div>
@@ -460,22 +499,22 @@ footer a:hover{color:var(--acc)}
 <footer>
  <div class="container">
   <div class="row g-4">
-   <div class="col-lg-4"><a class="brand mb-3" href="#home">EFS<span>Tech</span></a><p class="small mx-auto mx-lg-0">An India-based website and software development company helping businesses in Ethiopia and beyond build a professional online presence.</p>
+   <div class="col-lg-4"><a class="brand mb-3" href="#home">EFS<span>Tech</span></a><p class="small mx-auto mx-lg-0" data-i18n="footer.summary">An India-based website and software development company helping businesses in Ethiopia and beyond build a professional online presence.</p>
     <div class="soc">
-     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-     <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-     <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" data-i18n-aria="footer.facebook"><i class="bi bi-facebook"></i></a>
+     <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" data-i18n-aria="footer.linkedin"><i class="bi bi-linkedin"></i></a>
+     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" data-i18n-aria="footer.instagram"><i class="bi bi-instagram"></i></a>
+     <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X" data-i18n-aria="footer.x"><i class="bi bi-twitter-x"></i></a>
     </div></div>
-   <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#ethiopia">Ethiopia</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
-   <div class="col-6 col-lg-3"><h4>Services</h4><ul><li><a href="#services">Business Websites</a></li><li><a href="#services">E-commerce</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">Redesign</a></li><li><a href="#services">Maintenance</a></li></ul></div>
-   <div class="col-lg-3"><h4>Contact</h4><ul class="small"><li><a href="mailto:sanjithsanjai2@gmail.com">sanjithsanjai2@gmail.com</a></li><li><a href="tel:+917708624317">+91 7708624317</a></li><li>Kanyakumari Dist, Tamil Nadu, India</li></ul></div>
+   <div class="col-6 col-lg-2"><h4 data-i18n="footer.linksTitle">Quick Links</h4><ul><li><a href="#home" data-i18n="nav.home">Home</a></li><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#ethiopia" data-i18n="nav.ethiopia">Ethiopia</a></li><li><a href="#process" data-i18n="nav.process">Process</a></li><li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li><li><a href="#faq" data-i18n="footer.faq">FAQ</a></li><li><a href="#contact" data-i18n="nav.contact">Contact</a></li></ul></div>
+   <div class="col-6 col-lg-3"><h4 data-i18n="footer.servicesTitle">Services</h4><ul><li><a href="#services" data-i18n="footer.businessWebsites">Business Websites</a></li><li><a href="#services" data-i18n="footer.ecommerce">E-commerce</a></li><li><a href="#services" data-i18n="footer.webApps">Web Applications</a></li><li><a href="#services" data-i18n="footer.redesign">Redesign</a></li><li><a href="#services" data-i18n="footer.maintenance">Maintenance</a></li></ul></div>
+   <div class="col-lg-3"><h4 data-i18n="footer.contactTitle">Contact</h4><ul class="small"><li><a href="mailto:sanjithsanjai2@gmail.com">sanjithsanjai2@gmail.com</a></li><li><a href="tel:+917708624317">+91 7708624317</a></li><li data-i18n="contact.locationShort">Kanyakumari Dist, Tamil Nadu, India</li></ul></div>
   </div>
   <hr class="mt-5" style="border-color:var(--line)">
-  <p class="text-center small mb-0 mx-auto">&copy; 2026 EFS Tech. All Rights Reserved.</p>
+  <p class="text-center small mb-0 mx-auto"><span data-i18n="footer.copyright">&copy; 2026 EFS Tech. All Rights Reserved.</span></p>
  </div>
 </footer>
-<button id="up" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<button id="up" aria-label="Back to top" data-i18n-aria="actions.backToTop"><i class="bi bi-arrow-up"></i></button>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -484,6 +523,119 @@ const WHATSAPP_NUMBER = "917708624317";
 // Telegram: your username without the @. Leave empty to hide the Telegram button.
 const TELEGRAM_USERNAME = "";
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+const languagePicker = $('#language-picker'), languageTrigger = $('#language-trigger');
+const languageMenu = $('#language-menu'), languageOptions = $$('.language-option'), languageStatus = $('#language-status');
+let activeLanguage = 'en', activeTranslations = null;
+let selectedProject = 0;
+let formStatus = null;
+let languageLoading = false;
+const DEFAULT_DYNAMIC_COPY = {
+ 'language.loadError': 'Could not load the selected language. Please try again.',
+ 'language.storageUnavailable': 'Your language preference could not be saved in this browser.',
+ 'form.name': 'Name *',
+ 'form.business': 'Business Name',
+ 'form.projectType': 'Project Type *',
+ 'form.send': 'Send Message',
+ 'form.sending': 'Sending...',
+ 'form.success': 'Thanks, {name}. Your message has been sent.',
+ 'form.serverValidationError': 'Please check the form details and try again.',
+ 'form.submitError': 'Unable to send your message. Please try again, or contact us by WhatsApp or email.',
+ 'whatsapp.greeting': "Hello EFS Tech, I'd like to discuss a project."
+};
+
+function getTranslation(dictionary, key) {
+ return key.split('.').reduce((value, part) => value && value[part], dictionary);
+}
+
+function translate(key) {
+ const value = activeTranslations && getTranslation(activeTranslations, key);
+ return typeof value === 'string' ? value : DEFAULT_DYNAMIC_COPY[key] || key;
+}
+
+function updateLanguagePicker(language) {
+ const option = languageOptions.find(item => item.dataset.language === language);
+ if (!option) throw new Error('Unsupported language: ' + language);
+ $('#language-current-flag').replaceChildren(option.querySelector('.language-flag svg').cloneNode(true));
+ const currentName = $('#language-current-name');
+ currentName.textContent = option.querySelector('.language-option-name').textContent;
+ currentName.lang = language;
+ languageOptions.forEach(item => item.setAttribute('aria-selected', item === option));
+}
+
+function closeLanguageMenu(restoreFocus = false) {
+ languageMenu.hidden = true;
+ languageTrigger.setAttribute('aria-expanded', 'false');
+ if (restoreFocus) languageTrigger.focus();
+}
+
+function openLanguageMenu() {
+ if (languageTrigger.disabled) return;
+ languageMenu.hidden = false;
+ languageTrigger.setAttribute('aria-expanded', 'true');
+ const selected = languageOptions.find(option => option.getAttribute('aria-selected') === 'true');
+ if (selected) selected.focus();
+}
+
+async function chooseLanguage(language) {
+ if (languageLoading) return;
+ languageLoading = true;
+ languageTrigger.disabled = true;
+ languageMenu.setAttribute('aria-busy', 'true');
+ try {
+  await setLanguage(language);
+  closeLanguageMenu(true);
+ } catch (error) {
+  console.error('Unable to change the website language.', error);
+  languageStatus.textContent = translate('language.loadError');
+  closeLanguageMenu(true);
+ } finally {
+  languageLoading = false;
+  languageTrigger.disabled = false;
+  languageMenu.removeAttribute('aria-busy');
+ }
+}
+
+async function setLanguage(language) {
+ if (!languageOptions.some(option => option.dataset.language === language)) throw new Error('Unsupported language: ' + language);
+ const response = await fetch('./locales/' + encodeURIComponent(language) + '.json');
+ if (!response.ok) throw new Error('Unable to load locale ' + language + ' (' + response.status + ').');
+ const translations = await response.json();
+ const textUpdates = $$('[data-i18n]').map(element => [element, getTranslation(translations, element.dataset.i18n)]);
+ const attributeUpdates = [
+  ...$$('[data-i18n-aria]').map(element => [element, 'aria-label', getTranslation(translations, element.dataset.i18nAria)]),
+  ...$$('[data-i18n-placeholder]').map(element => [element, 'placeholder', getTranslation(translations, element.dataset.i18nPlaceholder)])
+ ];
+ const metadataKeys = ['meta.title', 'meta.description', 'meta.ogTitle', 'meta.ogDescription', 'meta.ogImageAlt', 'meta.twitterTitle', 'meta.twitterDescription'];
+ const missing = [
+  ...textUpdates.filter(([, value]) => typeof value !== 'string').map(([element]) => element.dataset.i18n),
+  ...attributeUpdates.filter(([, , value]) => typeof value !== 'string').map(([element]) => element.dataset.i18nAria || element.dataset.i18nPlaceholder),
+  ...metadataKeys.filter(key => typeof getTranslation(translations, key) !== 'string')
+ ];
+ if (missing.length) throw new Error('Missing ' + language + ' translations: ' + missing.join(', '));
+
+ textUpdates.forEach(([element, value]) => { element.textContent = value; });
+ attributeUpdates.forEach(([element, attribute, value]) => { element.setAttribute(attribute, value); });
+ document.documentElement.lang = language;
+ document.title = getTranslation(translations, 'meta.title');
+ $('meta[name="description"]').content = getTranslation(translations, 'meta.description');
+ $('meta[property="og:title"]').content = getTranslation(translations, 'meta.ogTitle');
+ $('meta[property="og:description"]').content = getTranslation(translations, 'meta.ogDescription');
+ $('meta[property="og:image:alt"]').content = getTranslation(translations, 'meta.ogImageAlt');
+ $('meta[name="twitter:title"]').content = getTranslation(translations, 'meta.twitterTitle');
+ $('meta[name="twitter:description"]').content = getTranslation(translations, 'meta.twitterDescription');
+ activeLanguage = language;
+ activeTranslations = translations;
+ updateLanguagePicker(language);
+ languageStatus.textContent = '';
+ showPj(selectedProject, false);
+ updateFormStatus();
+ try {
+  localStorage.setItem('efs-tech-language', language);
+ } catch (error) {
+  console.error('Unable to save the selected language in this browser.', error);
+  languageStatus.textContent = translate('language.storageUnavailable');
+ }
+}
 
 if (TELEGRAM_USERNAME) { const tg = $('#tg'); tg.href = 'https://t.me/' + encodeURIComponent(TELEGRAM_USERNAME); tg.hidden = false; }
 
@@ -492,27 +644,33 @@ $$('[data-t]').forEach(a => a.addEventListener('click', () => { $('#t').value = 
 
 // Portfolio: [title, description, live URL]
 const PJ = [
- ["Corporate Website","Services, team and enquiry pages for a professional-services firm.","https://sanjai2004922004.github.io/Corporate-Site-Demo/"],
- ["Restaurant Website","Menu, opening hours and a table enquiry for a local restaurant.","https://sanjai2004922004.github.io/Restaurant/"],
- ["E-commerce Website","Product listing, cart and checkout for a small online shop.","https://sanjai2004922004.github.io/E--Commerse-demo-site/"],
- ["Personal Portfolio","A project gallery and contact page for a freelancer or creative.","https://sanjai2004922004.github.io/Portfolio-Sample-Demo/"],
- ["Business Landing Page","One focused page built to collect enquiries for a single offer.","https://sanjai2004922004.github.io/Business-landing-page-demo/"]
+ {key:"corporate", title:"Corporate Website", description:"Services, team and enquiry pages for a professional-services firm.", url:"https://sanjai2004922004.github.io/Corporate-Site-Demo/"},
+ {key:"restaurant", title:"Restaurant Website", description:"Menu, opening hours and a table enquiry for a local restaurant.", url:"https://sanjai2004922004.github.io/Restaurant/"},
+ {key:"ecommerce", title:"E-commerce Website", description:"Product listing, cart and checkout for a small online shop.", url:"https://sanjai2004922004.github.io/E--Commerse-demo-site/"},
+ {key:"portfolio", title:"Personal Portfolio", description:"A project gallery and contact page for a freelancer or creative.", url:"https://sanjai2004922004.github.io/Portfolio-Sample-Demo/"},
+ {key:"landing", title:"Business Landing Page", description:"One focused page built to collect enquiries for a single offer.", url:"https://sanjai2004922004.github.io/Business-landing-page-demo/"}
 ];
-function showPj(i) {
+function showPj(i, refreshPreview = true) {
+ selectedProject = i;
  const p = PJ[i];
+ const title = activeTranslations ? translate('portfolio.projects.' + p.key + '.title') : p.title;
+ const demoLabel = activeTranslations ? translate('portfolio.demoSuffix') : 'demo.';
  $$('.pj').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
- $('#pu').textContent = p[2].replace(/^https?:\/\//, '');
- const preview = document.createElement('iframe');
- preview.className = 'portfolio-live';
- preview.src = p[2];
- preview.title = p[0] + ' live demo';
- preview.loading = 'lazy';
- preview.referrerPolicy = 'no-referrer';
- $('#pv').replaceChildren(preview);
+ $('#pu').textContent = p.url.replace(/^https?:\/\//, '');
+ if (refreshPreview || !$('#pv iframe')) {
+  const preview = document.createElement('iframe');
+  preview.className = 'portfolio-live';
+  preview.src = p.url;
+  preview.loading = 'lazy';
+  preview.referrerPolicy = 'no-referrer';
+  $('#pv').replaceChildren(preview);
+ }
+ const iframeSuffix = activeTranslations ? translate('portfolio.iframeTitleSuffix') : 'live demo';
+ $('#pv iframe').title = title + ' ' + iframeSuffix;
  const liveLink = document.createElement('a');
- liveLink.href = p[2]; liveLink.target = '_blank'; liveLink.rel = 'noopener noreferrer';
- liveLink.textContent = 'Open live site in a new tab';
- $('#pd').replaceChildren(document.createTextNode(p[0] + ' demo. '), liveLink);
+ liveLink.href = p.url; liveLink.target = '_blank'; liveLink.rel = 'noopener noreferrer';
+ liveLink.textContent = activeTranslations ? translate('portfolio.openLiveSite') : 'Open live site in a new tab';
+ $('#pd').replaceChildren(document.createTextNode(title + ' ' + demoLabel + ' '), liveLink);
 }
 $$('.pj').forEach(b => b.addEventListener('click', () => showPj(+b.dataset.i)));
 showPj(0);
@@ -535,14 +693,20 @@ $$('.rv').forEach(el => revObs.observe(el));
 
 // Form (requires a backend answering POST /api/contact)
 const frm = $('#cf'), okBox = $('#ok');
+function updateFormStatus() {
+ if (!formStatus) return;
+ okBox.className = 'alert alert-' + formStatus.type + ' mb-3';
+ okBox.textContent = translate(formStatus.key).replace('{name}', formStatus.name || '');
+ okBox.style.display = 'block';
+}
 frm.addEventListener('submit', async e => {
- e.preventDefault(); okBox.style.display = 'none';
+ e.preventDefault(); formStatus = null; okBox.style.display = 'none';
  let valid = true;
  frm.querySelectorAll('input,select,textarea').forEach(el => { const bad = !el.checkValidity(); el.classList.toggle('is-invalid', bad); if (bad) valid = false; });
  if (!valid) { frm.querySelector('.is-invalid').focus(); return; }
  const submitButton = frm.querySelector('[type="submit"]');
  submitButton.disabled = true;
- submitButton.textContent = 'Sending...';
+ submitButton.textContent = translate('form.sending');
  try {
   const response = await fetch('/api/contact', {
    method: 'POST',
@@ -558,25 +722,90 @@ frm.addEventListener('submit', async e => {
   });
   let result = {};
   try { result = await response.json(); } catch (_) {}
-  if (!response.ok) throw new Error(result.error || 'Unable to send your message. Please use WhatsApp or email instead.');
-  okBox.className = 'alert alert-success mb-3';
-  okBox.textContent = 'Thanks, ' + $('#n').value.trim() + '. Your message has been sent.';
-  okBox.style.display = 'block';
+  if (!response.ok) {
+   const knownErrors = {
+    'Please check the form details and try again.': 'form.serverValidationError',
+    'Unable to send your message right now. Please try again later.': 'form.submitError'
+   };
+   const errorKey = knownErrors[result.error];
+   formStatus = {key:errorKey || 'form.submitError', type:'danger'};
+   throw new Error(errorKey ? translate(errorKey) : result.error || translate('form.submitError'));
+  }
+  formStatus = {key:'form.success', type:'success', name:$('#n').value.trim()};
+  updateFormStatus();
   frm.reset();
  } catch (error) {
-  okBox.className = 'alert alert-danger mb-3';
-  okBox.textContent = error.message || 'Unable to send your message. Please try again later.';
-  okBox.style.display = 'block';
+  console.error('Contact form submission failed.', error);
+  if (!formStatus) formStatus = {key:'form.submitError', type:'danger'};
+  updateFormStatus();
  } finally {
   submitButton.disabled = false;
-  submitButton.textContent = 'Send Message';
+  submitButton.textContent = translate('form.send');
  }
 });
 frm.addEventListener('input', e => { if (e.target.classList.contains('is-invalid') && e.target.checkValidity()) e.target.classList.remove('is-invalid'); });
 $('#wa').addEventListener('click', () => {
- const g = id => encodeURIComponent($('#' + id).value.trim());
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20EFS%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project.%0AName%3A%20${g('n')}%0ABusiness%3A%20${g('b')}%0AProject%3A%20${g('t')}%0A${g('m')}`, '_blank', 'noopener');
+ const message = [
+  translate('whatsapp.greeting'),
+  translate('whatsapp.nameLabel') + ': ' + $('#n').value.trim(),
+  translate('whatsapp.businessLabel') + ': ' + $('#b').value.trim(),
+  translate('whatsapp.projectTypeLabel') + ': ' + $('#t').selectedOptions[0].textContent,
+  $('#m').value.trim()
+ ].join('\n');
+ window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
 });
+
+languageTrigger.addEventListener('click', () => {
+ if (languageMenu.hidden) openLanguageMenu();
+ else closeLanguageMenu(true);
+});
+languageTrigger.addEventListener('keydown', event => {
+ if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+  event.preventDefault();
+  openLanguageMenu();
+ }
+});
+languageMenu.addEventListener('click', event => {
+ const option = event.target.closest('.language-option');
+ if (option) chooseLanguage(option.dataset.language);
+});
+languageMenu.addEventListener('keydown', event => {
+ const index = languageOptions.indexOf(event.target.closest('.language-option'));
+ if (index < 0) return;
+ let next = index;
+ if (event.key === 'ArrowDown') next = (index + 1) % languageOptions.length;
+ else if (event.key === 'ArrowUp') next = (index - 1 + languageOptions.length) % languageOptions.length;
+ else if (event.key === 'Home') next = 0;
+ else if (event.key === 'End') next = languageOptions.length - 1;
+ else if (event.key === 'Escape') {
+  event.preventDefault();
+  closeLanguageMenu(true);
+  return;
+ } else if (event.key === 'Enter' || event.key === ' ') {
+  event.preventDefault();
+  chooseLanguage(event.target.dataset.language);
+  return;
+ } else return;
+ event.preventDefault();
+ languageOptions[next].focus();
+});
+languagePicker.addEventListener('focusout', event => {
+ if (!languagePicker.contains(event.relatedTarget)) closeLanguageMenu();
+});
+document.addEventListener('pointerdown', event => {
+ if (!languagePicker.contains(event.target)) closeLanguageMenu();
+});
+
+(async () => {
+ try {
+  const savedLanguage = localStorage.getItem('efs-tech-language');
+  await setLanguage(savedLanguage || 'en');
+ } catch (error) {
+  console.error('Unable to initialize the website language.', error);
+  updateLanguagePicker('en');
+  languageStatus.textContent = translate('language.loadError');
+ }
+})();
 </script>
 <script type="module">
 const canvas = document.querySelector('#hero-canvas');

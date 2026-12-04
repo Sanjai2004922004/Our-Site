@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "title": "EFS Tech | Digital Experiences for Ethiopian Businesses",
+    "description": "Thoughtful websites, online stores and software for Ethiopian businesses. EFS Tech brings strategy, design and development together, with direct support from the team that builds your site.",
+    "ogTitle": "EFS Tech | Digital Experiences for Ethiopian Businesses",
+    "ogDescription": "Business websites, online stores and web applications for Ethiopian businesses. Mobile-first, Amharic-ready, with ongoing support.",
+    "ogImageAlt": "EFS Tech: websites and software for Ethiopian businesses",
+    "twitterTitle": "Website Development for Ethiopian Businesses | EFS Tech",
+    "twitterDescription": "Business websites, online stores and web applications for Ethiopian businesses."
+  },
+  "language": {
+    "label": "Language",
+    "select": "Choose language",
+    "loadError": "Could not load the selected language. Please try again.",
+    "storageUnavailable": "Your language preference could not be saved in this browser."
+  },
+  "brand": {
+    "home": "EFS Tech home"
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "toggle": "Toggle navigation",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "ethiopia": "Ethiopia",
+    "process": "Process",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "cta": "Let's Talk"
+  },
+  "hero": {
+    "eyebrow": "Independent digital partner · Ethiopia & beyond",
+    "heading": "A clearer way to grow online.",
+    "description": "Thoughtful websites and software for ambitious businesses—designed around your customers, built for the way you work.",
+    "primaryCta": "Start Your Project",
+    "secondaryCta": "Explore our capabilities",
+    "footLeft": "Strategy, design & development",
+    "footRight": "India · Working across Ethiopia",
+    "artAlt": "Abstract three-dimensional study of connected forms",
+    "artTitle": "Digital, with intention.",
+    "artCaption": "Design · Build · Grow",
+    "sideCaption": "A considered digital presence"
+  },
+  "about": {
+    "heading": "Turning Your Ideas Into Digital Experiences.",
+    "intro": "EFS Tech is an India-based website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.",
+    "audience": "We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly, including clients across Ethiopia.",
+    "designTitle": "Creative Design",
+    "designText": "Layouts and visuals made around your brand, so customers recognise you and trust what they see.",
+    "developmentTitle": "Smart Development",
+    "developmentText": "Clean, well-organised code that loads quickly and is straightforward to maintain and extend.",
+    "growthTitle": "Business Growth",
+    "growthText": "Sites planned to bring in enquiries and sales, not just to look good on launch day."
+  },
+  "services": {
+    "heading": "What We Can Build For You.",
+    "intro": "Six services that cover the full life of a website, from first launch to ongoing updates.",
+    "websiteTitle": "Business Website Development",
+    "websiteText": "A professional site that explains what you do, shows your work and makes it easy for customers to contact you.",
+    "websiteSr": " about Business Website Development",
+    "ecommerceTitle": "E-commerce Development",
+    "ecommerceText": "Online stores with product pages, a cart and checkout, set up so you can manage products and orders yourself.",
+    "ecommerceSr": " about E-commerce Development",
+    "appsTitle": "Custom Web Applications",
+    "appsText": "Booking systems, customer portals, dashboards and internal tools built around the way your business works.",
+    "appsSr": " about Custom Web Applications",
+    "responsiveTitle": "Responsive Website Design",
+    "responsiveText": "Layouts designed for phones first, then tablets and desktops, so every page reads well on any screen.",
+    "responsiveSr": " about Responsive Website Design",
+    "redesignTitle": "Website Redesign",
+    "redesignText": "A new look and clearer structure for a site that is slow, outdated or hard to use, keeping the content that still works.",
+    "redesignSr": " about Website Redesign",
+    "maintenanceTitle": "Website Maintenance",
+    "maintenanceText": "Updates, security fixes and content changes so your site stays current after launch.",
+    "maintenanceSr": " about Website Maintenance",
+    "learnMore": "Learn more"
+  },
+  "ethiopia": {
+    "kicker": "Web development in Ethiopia",
+    "heading": "Websites Built for Ethiopian Businesses.",
+    "intro": "We are an India-based agency working with clients in Ethiopia. We work remotely, over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.",
+    "audience": "Typical clients: cafés and restaurants, clinics, schools, import/export and trading companies, and local shops moving online.",
+    "quote": "Get a Quote",
+    "work": "See Sample Work",
+    "languagesTitle": "Amharic & English",
+    "languagesText": "Bilingual pages with proper Ethiopic font support, so your site reads well in both languages.",
+    "pricingTitle": "Pricing in ETB or USD",
+    "pricingText": "A written quote in the currency you prefer, agreed before work begins.",
+    "paymentsTitle": "Local payments",
+    "paymentsText": "For online stores, we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs.",
+    "mobileTitle": "Built for mobile data",
+    "mobileText": "Lightweight, mobile-first pages that open quickly on slower connections.",
+    "telegramTitle": "Talk on Telegram",
+    "telegramText": "Message us on the apps you already use for business, and get replies from the people building your site.",
+    "hoursTitle": "Overlapping hours",
+    "hoursText": "Monday to Saturday, 9:00 to 18:00 India time (6:30 to 15:30 East Africa Time)."
+  },
+  "why": {
+    "heading": "Not Just Developers. Your Digital Growth Partners.",
+    "intro": "You deal with the people who build your site, from the first call to long after launch.",
+    "designTitle": "Modern & Creative Designs",
+    "designText": "Each design is made for your brand, not picked from a catalogue of templates.",
+    "mobileTitle": "Mobile-First Development",
+    "mobileText": "We build the phone layout first, then scale up to tablets and desktops.",
+    "performanceTitle": "Performance-Focused Websites",
+    "performanceText": "Optimised images and lean code keep your pages quick to open.",
+    "experienceTitle": "User-Friendly Experiences",
+    "experienceText": "Clear menus and obvious next steps help visitors find what they came for.",
+    "affordableTitle": "Affordable Solutions",
+    "affordableText": "Pricing that suits startups and small businesses, agreed before work begins.",
+    "supportTitle": "Dedicated Support",
+    "supportText": "Questions and changes go to the team that built your site."
+  },
+  "process": {
+    "heading": "From Your Idea to Online Success.",
+    "intro": "Five steps, each with a clear result. Open a step to see what happens in it.",
+    "step1Title": "Understand Your Business",
+    "step1Text": "We learn what you sell, who your customers are and what you want the website to achieve.",
+    "step2Title": "Plan & Design",
+    "step2Text": "We outline the pages and layout, then design the look and feel for your approval before any code is written.",
+    "step3Title": "Develop & Build",
+    "step3Text": "We turn the approved design into a responsive website with the features your business needs.",
+    "step4Title": "Test & Optimize",
+    "step4Text": "We check every page on phones, tablets and desktops, fix problems and improve loading speed.",
+    "step5Title": "Launch & Grow",
+    "step5Text": "We publish your website and remain available for updates, fixes and new features as your business grows."
+  },
+  "portfolio": {
+    "heading": "Creative Work. Powerful Results.",
+    "intro": "Live demo websites showing the kinds of sites we build. Click a project to explore it.",
+    "projectsLabel": "Demo projects",
+    "allDemos": "All live demos:",
+    "demoSuffix": "demo.",
+    "iframeTitleSuffix": "live demo",
+    "openLiveSite": "Open live site in a new tab",
+    "projects": {
+      "corporate": {
+        "title": "Corporate Website",
+        "description": "Services, team and enquiry pages for a professional-services firm."
+      },
+      "restaurant": {
+        "title": "Restaurant Website",
+        "description": "Menu, opening hours and a table enquiry for a local restaurant."
+      },
+      "ecommerce": {
+        "title": "E-commerce Website",
+        "description": "Product listing, cart and checkout for a small online shop."
+      },
+      "portfolio": {
+        "title": "Personal Portfolio",
+        "description": "A project gallery and contact page for a freelancer or creative."
+      },
+      "landing": {
+        "title": "Business Landing Page",
+        "description": "One focused page built to collect enquiries for a single offer."
+      }
+    }
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions.",
+    "intro": "Quick answers for businesses in Ethiopia and elsewhere. Not here? Ask us on WhatsApp or by email.",
+    "q1": "Do you work with businesses in Ethiopia?",
+    "a1": "Yes. EFS Tech is an India-based team that works remotely with clients in Ethiopia over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.",
+    "q2": "Can you build a website in Amharic and English?",
+    "a2": "Yes. We build bilingual pages with proper Ethiopic font support, so your site reads well in both Amharic and English.",
+    "q3": "How much does a website cost?",
+    "a3": "The price depends on the number of pages, the features and the content. We give you a written quote before any work begins, in Ethiopian birr (ETB) or US dollars.",
+    "q4": "Can you build an online store for Ethiopian customers?",
+    "a4": "Yes. We build online stores with product pages, a cart and checkout, and we can discuss integrating local payment options such as Telebirr or Chapa, depending on your needs and what the provider supports.",
+    "q5": "How long does it take to build a website?",
+    "a5": "It depends on the scope. We agree a timeline with you in the quote, after we understand your business, pages and features.",
+    "q6": "Do you support the website after launch?",
+    "a6": "Yes. We offer maintenance for updates, security fixes and content changes, handled by the same team that built your site."
+  },
+  "contact": {
+    "heading": "Ready to Take Your Business Online?",
+    "intro": "Let's turn your business vision into a beautiful digital experience. Tell us your idea, and let's build something amazing together.",
+    "location": "Kanyakumari Dist, Tamil Nadu, India (serving clients in Ethiopia)",
+    "locationShort": "Kanyakumari Dist, Tamil Nadu, India",
+    "hours": "Mon to Sat, 9:00 to 18:00 IST (6:30 to 15:30 EAT)"
+  },
+  "form": {
+    "name": "Name *",
+    "nameInvalid": "Enter your name (at least 2 characters).",
+    "email": "Email *",
+    "emailInvalid": "Enter a valid email address.",
+    "phone": "Phone Number *",
+    "phoneInvalid": "Enter a valid phone number (7 to 20 digits).",
+    "business": "Business Name",
+    "projectType": "Project Type *",
+    "projectPlaceholder": "Select a project type",
+    "projectWebsite": "Business Website",
+    "projectEcommerce": "E-commerce Website",
+    "projectApp": "Custom Web Application",
+    "projectRedesign": "Website Redesign",
+    "projectMaintenance": "Website Maintenance",
+    "projectOther": "Other",
+    "projectInvalid": "Choose a project type.",
+    "message": "Message *",
+    "messageInvalid": "Write at least 10 characters about your project.",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "whatsapp": "Chat on WhatsApp",
+    "telegram": "Chat on Telegram",
+    "note": "Your message will be sent securely to our email.",
+    "success": "Thanks, {name}. Your message has been sent.",
+    "serverValidationError": "Please check the form details and try again.",
+    "submitError": "Unable to send your message. Please try again, or contact us by WhatsApp or email."
+  },
+  "whatsapp": {
+    "greeting": "Hello EFS Tech, I'd like to discuss a project.",
+    "nameLabel": "Name",
+    "businessLabel": "Business",
+    "projectTypeLabel": "Project"
+  },
+  "footer": {
+    "summary": "An India-based website and software development company helping businesses in Ethiopia and beyond build a professional online presence.",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "x": "X",
+    "linksTitle": "Quick Links",
+    "faq": "FAQ",
+    "servicesTitle": "Services",
+    "businessWebsites": "Business Websites",
+    "ecommerce": "E-commerce",
+    "webApps": "Web Applications",
+    "redesign": "Redesign",
+    "maintenance": "Maintenance",
+    "contactTitle": "Contact",
+    "copyright": "© 2026 EFS Tech. All Rights Reserved."
+  },
+  "actions": {
+    "backToTop": "Back to top"
+  }
+}
