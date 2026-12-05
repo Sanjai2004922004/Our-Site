@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "EFS Tech | Digital Experiences for Ethiopian Businesses",
-    "description": "Thoughtful websites, online stores and software for Ethiopian businesses. EFS Tech brings strategy, design and development together, with direct support from the team that builds your site.",
-    "ogTitle": "EFS Tech | Digital Experiences for Ethiopian Businesses",
-    "ogDescription": "Business websites, online stores and web applications for Ethiopian businesses. Mobile-first, Amharic-ready, with ongoing support.",
-    "ogImageAlt": "EFS Tech: websites and software for Ethiopian businesses",
-    "twitterTitle": "Website Development for Ethiopian Businesses | EFS Tech",
-    "twitterDescription": "Business websites, online stores and web applications for Ethiopian businesses."
+    "title": "EFS TechNova | Professional Websites for Ethiopia & Africa",
+    "description": "India-based website design and development for businesses in Ethiopia and across Africa. Professional business websites, online stores and web applications.",
+    "ogTitle": "EFS TechNova | Professional Websites for Ethiopia & Africa",
+    "ogDescription": "India-based website design and development for businesses in Ethiopia and across Africa. Mobile-first, Amharic-ready, with ongoing support.",
+    "ogImageAlt": "EFS TechNova: professional websites for businesses in Ethiopia and Africa",
+    "twitterTitle": "Website Development for Ethiopia & Africa | EFS TechNova",
+    "twitterDescription": "India-based business websites, online stores and web applications for Ethiopia and Africa."
   },
   "language": {
     "label": "Language",
@@ -15,7 +15,7 @@
     "storageUnavailable": "Your language preference could not be saved in this browser."
   },
   "brand": {
-    "home": "EFS Tech home"
+    "home": "EFS TechNova home"
   },
   "nav": {
     "mainLabel": "Main navigation",
@@ -30,22 +30,28 @@
     "cta": "Let's Talk"
   },
   "hero": {
-    "eyebrow": "Independent digital partner · Ethiopia & beyond",
-    "heading": "A clearer way to grow online.",
-    "description": "Thoughtful websites and software for ambitious businesses—designed around your customers, built for the way you work.",
+    "eyebrow": "India-based digital studio · Serving Ethiopia & Africa",
+    "heading": "Grow your business online.",
+    "description": "We are based in India and build thoughtful websites, online stores and web applications for businesses in Ethiopia and across Africa.",
     "primaryCta": "Start Your Project",
     "secondaryCta": "Explore our capabilities",
     "footLeft": "Strategy, design & development",
-    "footRight": "India · Working across Ethiopia",
-    "artAlt": "Abstract three-dimensional study of connected forms",
-    "artTitle": "Digital, with intention.",
-    "artCaption": "Design · Build · Grow",
-    "sideCaption": "A considered digital presence"
+    "footRight": "Based in India · Serving Africa",
+    "previewAlt": "Preview of a professional business website designed by EFS TechNova",
+    "previewRegion": "India · Ethiopia · Africa",
+    "previewEyebrow": "A stronger digital presence",
+    "previewHeading": "Make your business easier to discover.",
+    "previewDescription": "Clear, modern websites that build trust and help customers take the next step.",
+    "previewCta": "Explore what's possible",
+    "previewStrategy": "Strategy",
+    "previewDesign": "Design",
+    "previewDevelopment": "Development",
+    "previewNote": "India-based team · Working across Africa"
   },
   "about": {
     "heading": "Turning Your Ideas Into Digital Experiences.",
-    "intro": "EFS Tech is an India-based website and software development company. We design and build business websites, online stores and web applications, then stay on to keep them updated and running.",
-    "audience": "We work with business owners, startups, entrepreneurs and companies who need a professional website and a team they can talk to directly, including clients across Ethiopia.",
+    "intro": "EFS TechNova is an India-based website and software development team. We design and build business websites, online stores and web applications for clients in Ethiopia and across Africa, then stay on to keep them updated and running.",
+    "audience": "We work remotely with business owners, startups and companies who want a professional online presence and a team they can talk to directly.",
     "designTitle": "Creative Design",
     "designText": "Layouts and visuals made around your brand, so customers recognise you and trust what they see.",
     "developmentTitle": "Smart Development",
@@ -77,9 +83,9 @@
     "learnMore": "Learn more"
   },
   "ethiopia": {
-    "kicker": "Web development in Ethiopia",
-    "heading": "Websites Built for Ethiopian Businesses.",
-    "intro": "We are an India-based agency working with clients in Ethiopia. We work remotely, over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.",
+    "kicker": "Based in India · Building for Africa",
+    "heading": "Websites for Ethiopian & African Businesses.",
+    "intro": "Our team is based in India and works remotely with businesses in Ethiopia and across Africa. We collaborate over email, WhatsApp and video calls, with working hours that overlap East Africa.",
     "audience": "Typical clients: cafés and restaurants, clinics, schools, import/export and trading companies, and local shops moving online.",
     "quote": "Get a Quote",
     "work": "See Sample Work",
@@ -159,9 +165,9 @@
   },
   "faq": {
     "heading": "Frequently Asked Questions.",
-    "intro": "Quick answers for businesses in Ethiopia and elsewhere. Not here? Ask us on WhatsApp or by email.",
+    "intro": "Quick answers for businesses in Ethiopia and across Africa. Not here? Ask us on WhatsApp or by email.",
     "q1": "Do you work with businesses in Ethiopia?",
-    "a1": "Yes. EFS Tech is an India-based team that works remotely with clients in Ethiopia over Telegram, WhatsApp, email and video calls, with working hours that overlap your day.",
+    "a1": "Yes. EFS TechNova is based in India and works remotely with clients in Ethiopia and across Africa over WhatsApp, email and video calls, with working hours that overlap East Africa.",
     "q2": "Can you build a website in Amharic and English?",
     "a2": "Yes. We build bilingual pages with proper Ethiopic font support, so your site reads well in both Amharic and English.",
     "q3": "How much does a website cost?",
@@ -176,8 +182,8 @@
   "contact": {
     "heading": "Ready to Take Your Business Online?",
     "intro": "Let's turn your business vision into a beautiful digital experience. Tell us your idea, and let's build something amazing together.",
-    "location": "Kanyakumari Dist, Tamil Nadu, India (serving clients in Ethiopia)",
-    "locationShort": "Kanyakumari Dist, Tamil Nadu, India",
+    "location": "Based in India · Serving Ethiopia and businesses across Africa",
+    "locationShort": "India · Serving Ethiopia & Africa",
     "hours": "Mon to Sat, 9:00 to 18:00 IST (6:30 to 15:30 EAT)"
   },
   "form": {
@@ -203,19 +209,19 @@
     "sending": "Sending...",
     "whatsapp": "Chat on WhatsApp",
     "telegram": "Chat on Telegram",
-    "note": "Your message will be sent securely to our email.",
+    "note": "Your message will be sent securely to efstechnova@gmail.com.",
     "success": "Thanks, {name}. Your message has been sent.",
     "serverValidationError": "Please check the form details and try again.",
     "submitError": "Unable to send your message. Please try again, or contact us by WhatsApp or email."
   },
   "whatsapp": {
-    "greeting": "Hello EFS Tech, I'd like to discuss a project.",
+    "greeting": "Hello EFS TechNova, I'd like to discuss a project.",
     "nameLabel": "Name",
     "businessLabel": "Business",
     "projectTypeLabel": "Project"
   },
   "footer": {
-    "summary": "An India-based website and software development company helping businesses in Ethiopia and beyond build a professional online presence.",
+    "summary": "An India-based website and software development team building professional online experiences for businesses in Ethiopia and across Africa.",
     "facebook": "Facebook",
     "linkedin": "LinkedIn",
     "instagram": "Instagram",
@@ -229,7 +235,7 @@
     "redesign": "Redesign",
     "maintenance": "Maintenance",
     "contactTitle": "Contact",
-    "copyright": "© 2026 EFS Tech. All Rights Reserved."
+    "copyright": "© 2026 EFS TechNova. All Rights Reserved."
   },
   "actions": {
     "backToTop": "Back to top"

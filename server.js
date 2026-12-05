@@ -1,10 +1,8 @@
 require('dotenv').config();
 
 const express = require('express');
-// const nodemailer = require('nodemailer');
 const { Resend } = require('resend');
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const path = require('path');
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
@@ -15,7 +13,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   "'": '&#39;'
 })[character]);
 
-const requiredSettings = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_TO'];
+const requiredSettings = ['RESEND_API_KEY', 'MAIL_FROM'];
 const missingSettings = requiredSettings.filter(name => !process.env[name]);
 
 if (missingSettings.length) {
@@ -23,17 +21,8 @@ if (missingSettings.length) {
   process.exit(1);
 }
 
-const port = Number(process.env.PORT) || 3000;
-// const smtpPort = Number(process.env.SMTP_PORT) || 587;
-// const transporter = nodemailer.createTransport({
-//   host: process.env.SMTP_HOST,
-//   port: smtpPort,
-//   secure: process.env.SMTP_SECURE === 'true',
-//   auth: {
-//     user: process.env.SMTP_USER,
-//     pass: process.env.SMTP_PASS
-//   }
-// });
+const resend = new Resend(process.env.RESEND_API_KEY);
+const contactRecipient = 'efstechnova@gmail.com';
 
 const app = express();
 app.use(express.json({limit: '10kb'}));
@@ -64,8 +53,8 @@ app.post('/api/contact', async (req, res) => {
 
     // await transporter.sendMail({
     await resend.emails.send({
-     from: `EFS Tech <${process.env.MAIL_FROM}>`,
-      to: process.env.MAIL_TO,
+     from: `EFS TechNova <${process.env.MAIL_FROM}>`,
+      to: contactRecipient,
       replyTo: email,
       subject: `New website enquiry: ${projectType.trim()}`,
       html: `<!doctype html>
@@ -75,7 +64,7 @@ app.post('/api/contact', async (req, res) => {
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;border-collapse:collapse;">
     <tr>
       <td style="padding:24px 30px;background-color:#172554;border-radius:12px 12px 0 0;">
-        <div style="font-size:22px;font-weight:700;letter-spacing:-.3px;color:#ffffff;">EFS Tech</div>
+        <div style="font-size:22px;font-weight:700;letter-spacing:-.3px;color:#ffffff;">EFS TechNova</div>
         <div style="padding-top:6px;font-size:13px;color:#c7d2fe;">Website enquiry</div>
       </td>
     </tr>
@@ -99,7 +88,7 @@ app.post('/api/contact', async (req, res) => {
     </tr>
     <tr>
       <td style="padding:18px 30px;background-color:#f8f9fc;border:1px solid #e3e7ef;border-top:0;border-radius:0 0 12px 12px;font-size:12px;color:#667085;">
-        Sent securely from the EFS Tech website contact form.
+        Sent securely from the EFS TechNova website contact form.
       </td>
     </tr>
   </table>
