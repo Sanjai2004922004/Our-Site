@@ -22,7 +22,7 @@ if (missingSettings.length) {
 }
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const contactRecipient = 'efstechnova@gmail.com';
+const contactRecipient = 'sanjithsanjai2@gmail.com';
 
 const app = express();
 app.use(express.json({limit: '10kb'}));
